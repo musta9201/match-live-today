@@ -73,6 +73,14 @@ a{color:var(--emerald2)}
 .audio-row{display:flex;align-items:center;gap:10px}
 .audio-row .grow{flex:1}
 .dl{display:inline-block;min-height:54px;line-height:54px;background:#fffdf8;color:var(--emerald2);border:1.5px solid var(--emerald2);border-radius:12px;padding:0 18px;font-size:calc(18px*var(--fs));text-decoration:none}
+
+/* وضع القراءة: الصفحة على كامل وجه التطبيق، بلا الشريط الأخضر وبلا القائمة السفلية */
+body.reader{padding-bottom:0}
+body.reader header,body.reader nav{display:none}
+body.reader main{max-width:none;padding:8px}
+body.reader .mushaf-page{min-height:calc(100dvh - 150px);border-radius:10px;padding:20px 14px 16px}
+.reader-bar{display:flex;gap:8px;margin:0 0 8px}
+.reader-bar button{flex:1;margin:0}
 @media (max-width:380px){.home-grid{grid-template-columns:1fr 1fr;gap:10px}.home-card{min-height:164px;padding:18px 8px 14px}}
 </style>
 </head>
@@ -146,6 +154,7 @@ function showError(msg) {
   app.innerHTML = `<div class="err">تعذّر جلب المحتوى من مصدره الآن (${esc(msg)}).<br>لا نعرض نصاً بديلاً من عندنا. تحقق من الاتصال ثم أعد المحاولة.</div>`;
 }
 function setTab(tab) {
+  document.body.classList.remove("reader");
   document.querySelectorAll("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
 }
 document.getElementById("nav").addEventListener("click", (e) => {
@@ -261,6 +270,7 @@ async function viewSurahList() {
 let currentPage = 1;
 async function viewPage(page) {
   setTab("mushaf");
+  document.body.classList.add("reader");
   page = Math.min(TOTAL_PAGES, Math.max(1, page));
   currentPage = page;
   app.innerHTML = `<div class="loading">جارٍ جلب صفحة ${arNum(page)} من المصحف…</div>`;
@@ -284,8 +294,8 @@ async function viewPage(page) {
           `<span class="ayah" data-surah="${n}" data-ayah="${a.number}" title="اضغط للتفسير">${esc(a.text)}<span class="ayah-mark">${arNum(a.number)}</span></span>`).join(" ")}</div>`;
     }).join("");
     app.innerHTML = `
-      <button class="btn alt" id="back">→ فهرس السور</button>
-      <button class="btn ${mark === page ? "on" : "alt"}" id="bookmark">${mark === page ? "علامتك في هذه الصفحة" : "ضع علامة هنا"}</button>
+      <div class="reader-bar"><button class="btn alt" id="back">→ فهرس السور</button>
+      <button class="btn ${mark === page ? "on" : "alt"}" id="bookmark">${mark === page ? "علامتك في هذه الصفحة" : "ضع علامة هنا"}</button></div>
       <div class="mushaf-page" id="pageBox">
         <div class="mushaf-head"><span>الجزء ${arNum(juz)}</span><span>${names.map(esc).join(" · ")}</span><span>الحزب ${arNum(hizb)}</span></div>
         ${body}
@@ -401,6 +411,7 @@ async function viewTafsirPicker() {
   } catch (e) { showError("تعذّر الاتصال بالمصدر"); }
 }
 async function viewTafsir(surah, warshAyah, backPage) {
+  document.body.classList.remove("reader");
   setTab("tafsir");
   app.innerHTML = `<div class="loading">جارٍ جلب التفسير من مصدره…</div>`;
   try {
