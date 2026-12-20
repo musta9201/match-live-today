@@ -10,7 +10,7 @@ const ADHKAR = "https://cdn.jsdelivr.net/gh/Seen-Arabic/Morning-And-Evening-Adhk
 const DUA_DHIKR = "https://cdn.jsdelivr.net/gh/fitrahive/dua-dhikr@main/data/dua-dhikr"; // رخصة MIT
 const WARSH_MUSHAF_ID = 4;
 /* رقم النسخة في رابط التطبيق حتى لا يعرض تيليغرام نسخة قديمة محفوظة في الهاتف */
-const APP_VERSION = "20261220-ornament";
+const APP_VERSION = "20261220-islamic";
 function appUrl(env) {
   const u = String(env.APP_URL || "");
   return u + (u.includes("?") ? "&" : "?") + "v=" + APP_VERSION;
