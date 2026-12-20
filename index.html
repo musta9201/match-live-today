@@ -107,6 +107,16 @@ body.reader main{max-width:none;padding:8px}
 body.reader .mushaf-page{min-height:calc(100dvh - 150px);padding:26px 20px 20px}
 .reader-bar{display:flex;gap:8px;margin:0 0 8px}
 .reader-bar button{flex:1;margin:0}
+.back-bar{margin:0 0 10px}
+.back-btn{min-height:56px;font-size:calc(19px*var(--fs));margin:0}
+.reader-bar{flex-wrap:wrap}
+.reader-bar button{flex:1 1 30%;min-height:56px}
+button.dl{font:inherit;cursor:pointer}
+.dl-hint{margin:2px 0 0}
+.img-modal{position:fixed;inset:0;z-index:50;background:rgba(20,18,14,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}
+.img-modal img{max-width:100%;max-height:72dvh;border-radius:8px;box-shadow:0 4px 24px rgba(0,0,0,.5)}
+.img-modal p{color:#f8f1de;margin:0;text-align:center;font-size:calc(18px*var(--fs))}
+.img-modal .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 @media (max-width:480px){.surah-banner{padding-inline:70px}.surah-banner::before,.surah-banner::after{width:64px}}
 @media (max-width:380px){.home-grid{grid-template-columns:1fr 1fr;gap:10px}.home-card{min-height:164px;padding:18px 8px 14px}}
 </style>
@@ -178,7 +188,31 @@ function plainText(html) {
   return d.textContent.replace(/\n{3,}/g, "\n\n").trim();
 }
 function showError(msg) {
-  app.innerHTML = `<div class="err">تعذّر جلب المحتوى من مصدره الآن (${esc(msg)}).<br>لا نعرض نصاً بديلاً من عندنا. تحقق من الاتصال ثم أعد المحاولة.</div>`;
+  setBack(viewHome);
+  app.innerHTML = `<div class="err">تعذّر جلب المحتوى من مصدره الآن (${esc(msg)}).<br>لا نعرض نصاً بديلاً من عندنا. تحقق من الاتصال ثم أعد المحاولة.</div>
+    <div class="back-bar" style="margin-top:12px"><button class="btn alt back-btn" data-back>→ العودة إلى الرئيسية</button></div>`;
+}
+/* زر العودة: كل قسم يحدّد وجهة العودة منه، ويظهر الزر في الصفحة نفسها
+   وفي زر العودة الرسمي لتيليغرام إن وُجد. الرئيسية بلا عودة. */
+const tgApp = window.Telegram?.WebApp || null;
+let backAction = null;
+function setBack(fn) {
+  backAction = fn || null;
+  const bb = tgApp?.BackButton;
+  if (bb) { try { backAction ? bb.show() : bb.hide(); } catch (e) {} }
+}
+if (tgApp?.BackButton?.onClick) {
+  try { tgApp.BackButton.onClick(() => { if (backAction) backAction(); }); } catch (e) {}
+}
+const BACK_HOME = `<div class="back-bar"><button class="btn alt back-btn" data-back>→ العودة إلى الرئيسية</button></div>`;
+document.addEventListener("click", (e) => {
+  if (e.target.closest?.("[data-back]") && backAction) backAction();
+});
+/* تحميل الصوت: نفتح ملف المصدر نفسه خارج التطبيق المصغّر (تيليغرام أو
+   نافذة جديدة) لأن رابط التحميل المباشر لا يُحفظ داخل آيفون. لا نستضيفه. */
+function openAudioDownload(url) {
+  if (tgApp?.openLink) { try { tgApp.openLink(url); return; } catch (e) {} }
+  window.open(url, "_blank", "noopener");
 }
 function setTab(tab) {
   document.body.classList.remove("reader");
@@ -215,6 +249,7 @@ const ICONS = {
 };
 function viewHome() {
   document.body.classList.remove("reader");
+  setBack(null);
   setTab("home");
   const cards = [
     ["mushaf", "القرآن الكريم", "المصحف صفحة صفحة برواية ورش"],
@@ -264,12 +299,14 @@ async function loadMeta() {
 }
 async function viewSurahList() {
   document.body.classList.remove("reader");
+  setBack(viewHome);
   app.innerHTML = `<div class="loading">جارٍ جلب فهرس السور…</div>`;
   try {
     await loadMeta();
     const last = Number(localStorage.getItem("quran-last-page") || 0);
     const mark = Number(localStorage.getItem("quran-bookmark-page") || 0);
     app.innerHTML = `
+      ${BACK_HOME}
       <div class="card"><h2>المصحف برواية ورش عن نافع</h2>
       <p class="meta">المصحف صفحة صفحة كما هو مطبوع (٦٠٤ صفحة). اسحب بإصبعك من اليسار إلى اليمين للصفحة التالية، واضغط أي آية لعرض تفسيرها المالكي.</p>
       ${last ? `<button class="btn" id="resume">أكمل من حيث توقفت — صفحة ${arNum(last)}</button>` : ""}
@@ -297,9 +334,11 @@ async function viewSurahList() {
 /* صفحة مصحف واحدة كما في المطبوع: إطار السورة، علامات الآيات المزخرفة،
    الجزء والحزب ورقم الصفحة. الآيات تُجلب حياً وتُجمّع برقم صفحتها عند المصدر. */
 let currentPage = 1;
+let currentPageData = null;
 async function viewPage(page) {
   setTab("mushaf");
   document.body.classList.add("reader");
+  setBack(viewSurahList);
   page = Math.min(TOTAL_PAGES, Math.max(1, page));
   currentPage = page;
   app.innerHTML = `<div class="loading">جارٍ جلب صفحة ${arNum(page)} من المصحف…</div>`;
@@ -310,6 +349,18 @@ async function viewPage(page) {
       n, ayahs: (await getJSON(`${QP}/mushafs/${WARSH_MUSHAF_ID}/${n}`)).filter((a) => Number(a.page_number) === page),
     })));
     localStorage.setItem("quran-last-page", String(page));
+    /* بيانات الصفحة كما جُلبت حرفياً، لزر «تحميل الصورة» دون أي تعديل للنص */
+    currentPageData = {
+      page, juz: PAGE_JUZ[page - 1], hizb: Math.ceil(PAGE_RUB[page - 1] / 4),
+      names: surahNums.map((n) => surahsMeta.find((x) => x.number === n)?.name || n),
+      blocks: perSurah.map(({ n, ayahs }) => ({
+        n,
+        name: surahsMeta.find((x) => x.number === n)?.name || n,
+        starts: ayahs.length && Number(ayahs[0].number) === 1,
+        ayahs: ayahs.map((a) => ({ number: a.number, text: a.text })),
+      })),
+    };
+    if (document.fonts?.load) document.fonts.load('64px UthmanicWarsh').catch(() => {});
     const mark = Number(localStorage.getItem("quran-bookmark-page") || 0);
     const juz = PAGE_JUZ[page - 1];
     const hizb = Math.ceil(PAGE_RUB[page - 1] / 4);
@@ -323,8 +374,9 @@ async function viewPage(page) {
           `<span class="ayah" data-surah="${n}" data-ayah="${a.number}" title="اضغط للتفسير">${esc(a.text)}<span class="ayah-mark">${arNum(a.number)}</span></span>`).join(" ")}</div>`;
     }).join("");
     app.innerHTML = `
-      <div class="reader-bar"><button class="btn alt" id="back">→ فهرس السور</button>
-      <button class="btn ${mark === page ? "on" : "alt"}" id="bookmark">${mark === page ? "علامتك في هذه الصفحة" : "ضع علامة هنا"}</button></div>
+      <div class="reader-bar"><button class="btn alt" id="back">→ العودة إلى فهرس السور</button>
+      <button class="btn ${mark === page ? "on" : "alt"}" id="bookmark">${mark === page ? "علامتك في هذه الصفحة" : "ضع علامة هنا"}</button>
+      <button class="btn alt" id="dlPage">تحميل الصورة</button></div>
       <div class="mushaf-page" id="pageBox">
         <div class="mushaf-head"><span class="mh-surah">${names.map(esc).join(" · ")}</span><span class="mh-juz"><svg viewBox='0 0 17 23' fill='none' stroke='currentColor' stroke-width='1.5' aria-hidden='true'><path d='M2 1.5h13V22l-6.5-4.5L2 22Z' fill='#e9dcc0'/></svg>الجزء ${arNum(juz)}</span></div>
         ${body}
@@ -334,8 +386,10 @@ async function viewPage(page) {
         <button class="btn alt" id="prevPage" ${page <= 1 ? "disabled" : ""}>السابق</button>
         <button class="btn" id="nextPage" ${page >= TOTAL_PAGES ? "disabled" : ""}>التالي</button>
       </div>
+      <p class="meta" id="dlStatus" aria-live="polite"></p>
       <p class="meta">صفحة ${arNum(page)} من ${arNum(TOTAL_PAGES)} · اسحب من اليسار إلى اليمين للصفحة التالية · اضغط أي آية للتفسير · النص من الموسوعة القرآنية — مصحف ورش.</p>`;
     document.getElementById("back").onclick = viewSurahList;
+    document.getElementById("dlPage").onclick = downloadPageImage;
     document.getElementById("bookmark").onclick = () => {
       localStorage.setItem("quran-bookmark-page", String(page));
       viewPage(page);
@@ -362,6 +416,271 @@ async function viewPage(page) {
     window.scrollTo(0, 0);
   } catch (e) { showError("تعذّر الاتصال بالمصدر"); }
 }
+/* ---------- تحميل صورة الصفحة ----------
+   نرسم الصفحة الحالية على Canvas بنفس زخرفة المصحف: خلفية كريمية، إطار
+   ذهبي مزدوج، شريط السورة، البسملة إن وُجدت، نص الآيات كما جُلب حرفياً
+   بخط ورش، مداليات أرقام الآيات، وخراطيش الجزء والحزب ورقم الصفحة.
+   في آيفون تُشارك الصورة بملفها (حفظ في الصور/الملفات من قائمة المشاركة)،
+   وفي الحاسوب تُنزَّل مباشرة، وعند تعذّر المشاركة تظهر الصورة للحفظ
+   بالضغط المطوّل. */
+function wrapMushafLines(ctx, ayahs, maxWidth, markWidth, spaceWidth) {
+  const tokens = [];
+  for (const a of ayahs) {
+    for (const w of String(a.text).split(/\s+/).filter(Boolean)) {
+      tokens.push({ word: w, width: ctx.measureText(w).width });
+    }
+    tokens.push({ mark: a.number, width: markWidth });
+  }
+  const lines = [];
+  let line = [], lineWidth = 0;
+  for (const t of tokens) {
+    const add = line.length ? spaceWidth + t.width : t.width;
+    if (line.length && lineWidth + add > maxWidth) {
+      lines.push({ tokens: line, width: lineWidth });
+      line = [t]; lineWidth = t.width;
+    } else {
+      line.push(t); lineWidth += add;
+    }
+  }
+  if (line.length) lines.push({ tokens: line, width: lineWidth });
+  return lines;
+}
+function rrPath(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function drawCornerMedallion(ctx, cx, cy, r) {
+  ctx.save();
+  ctx.strokeStyle = "#a87c2a"; ctx.lineWidth = 2.4;
+  for (const rot of [0, Math.PI / 4]) {
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+    ctx.strokeRect(-r * 0.72, -r * 0.72, r * 1.44, r * 1.44);
+    ctx.restore();
+  }
+  ctx.beginPath(); ctx.arc(cx, cy, r * 0.3, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = "#a87c2a";
+  ctx.beginPath(); ctx.arc(cx, cy, 3.4, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+function drawCartouche(ctx, cx, cy, text) {
+  const w = Math.max(200, ctx.measureText(text).width + 96), h = 66;
+  ctx.save();
+  ctx.fillStyle = "#f3ead2"; ctx.strokeStyle = "#a87c2a"; ctx.lineWidth = 2.6;
+  rrPath(ctx, cx - w / 2, cy - h / 2, w, h, 30); ctx.fill(); ctx.stroke();
+  ctx.lineWidth = 1.3;
+  rrPath(ctx, cx - w / 2 + 7, cy - h / 2 + 7, w - 14, h - 14, 24); ctx.stroke();
+  ctx.fillStyle = "#a87c2a";
+  for (const dx of [-w / 2 + 26, w / 2 - 26]) {
+    ctx.beginPath(); ctx.arc(cx + dx, cy, 4, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = "#8a6420"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(text, cx, cy + 2);
+  ctx.restore();
+}
+function drawAyahMedallion(ctx, cx, cy, number) {
+  ctx.save();
+  ctx.fillStyle = "#f3ead2"; ctx.strokeStyle = "#a87c2a"; ctx.lineWidth = 2.6;
+  ctx.beginPath(); ctx.ellipse(cx, cy, 31, 40, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.lineWidth = 1.3;
+  ctx.beginPath(); ctx.ellipse(cx, cy, 24, 33, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = "#f3ead2";
+  for (const dy of [-52, 52]) {
+    ctx.save(); ctx.translate(cx, cy + dy); ctx.rotate(Math.PI / 4);
+    ctx.beginPath(); ctx.rect(-7, -7, 14, 14); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+  ctx.fillStyle = "#8a5a14";
+  ctx.font = '700 31px "Noto Naskh Arabic", serif';
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(arNum(number), cx, cy + 2);
+  ctx.restore();
+}
+function renderPageCanvas(d) {
+  const W = 1240, contentX = 116, contentW = W - contentX * 2;
+  const fontPx = 58, lineH = 120, markW = 76;
+  const measure = document.createElement("canvas").getContext("2d");
+  measure.font = `${fontPx}px UthmanicWarsh, "Noto Naskh Arabic", serif`;
+  const spaceW = Math.max(16, measure.measureText(" ").width);
+  /* قياس الارتفاع أولاً: رأس + كتل السور + خراطيش الأسفل */
+  const blocks = d.blocks.map((b) => ({
+    ...b,
+    lines: wrapMushafLines(measure, b.ayahs, contentW, markW, spaceW),
+    bannerH: b.starts ? 118 : 0,
+    basmalaH: b.starts && b.n !== 9 && bismillah ? 108 : 0,
+  }));
+  const headH = 168, footH = 150;
+  const bodyH = blocks.reduce((sum, b) =>
+    sum + b.bannerH + b.basmalaH + b.lines.length * lineH + 26, 0);
+  const H = Math.max(1500, headH + bodyH + footH);
+  const canvas = document.createElement("canvas");
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  ctx.direction = "rtl";
+  /* الخلفية والإطار الذهبي المزدوج ومداليات الأركان */
+  ctx.fillStyle = "#f8f1de"; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "#a87c2a"; ctx.lineWidth = 3.4;
+  ctx.strokeRect(30, 30, W - 60, H - 60);
+  ctx.lineWidth = 1.5; ctx.strokeStyle = "#c9a24d";
+  ctx.strokeRect(47, 47, W - 94, H - 94);
+  for (const [cx, cy] of [[64, 64], [W - 64, 64], [64, H - 64], [W - 64, H - 64]]) {
+    drawCornerMedallion(ctx, cx, cy, 26);
+  }
+  /* رأس الصفحة: السورة يميناً والجزء يساراً */
+  ctx.fillStyle = "#9a6b1e";
+  ctx.font = '600 37px "Noto Naskh Arabic", serif';
+  ctx.textBaseline = "middle";
+  ctx.textAlign = "right"; ctx.fillText(d.names.join(" · "), W - contentX, 112);
+  ctx.textAlign = "left"; ctx.fillText(`الجزء ${arNum(d.juz)}`, contentX, 112);
+  let y = headH;
+  for (const b of blocks) {
+    if (b.starts) {
+      /* شريط السورة بنهايتين مزخرفتين */
+      const bh = 96, by = y + 8;
+      ctx.save();
+      ctx.fillStyle = "#f8f1de"; ctx.strokeStyle = "#a87c2a"; ctx.lineWidth = 2.8;
+      rrPath(ctx, contentX, by, contentW, bh, 10); ctx.fill(); ctx.stroke();
+      ctx.lineWidth = 1.3; ctx.strokeStyle = "#d9c69a";
+      rrPath(ctx, contentX + 7, by + 7, contentW - 14, bh - 14, 7); ctx.stroke();
+      for (const side of [0, 1]) {
+        const ex = side ? W - contentX - 196 : contentX;
+        ctx.fillStyle = "#e9dcc0";
+        ctx.fillRect(ex + 8, by + 8, 180, bh - 16);
+        drawCornerMedallion(ctx, ex + 98, by + bh / 2, 34);
+        ctx.strokeStyle = "#a87c2a"; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(ex + 98, by + bh / 2, 76, 34, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.fillStyle = "#14120e";
+      ctx.font = `60px UthmanicWarsh, "Noto Naskh Arabic", serif`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(`سورة ${b.name}`, W / 2, by + bh / 2 + 4);
+      ctx.restore();
+      y += b.bannerH;
+      if (b.basmalaH) {
+        ctx.fillStyle = "#14120e";
+        ctx.font = `62px UthmanicWarsh, "Noto Naskh Arabic", serif`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(bismillah, W / 2, y + b.basmalaH / 2);
+        y += b.basmalaH;
+      }
+    }
+    /* أسطر الآيات: من اليمين، مضبوطة من الجهتين عدا آخر سطر في الكتلة */
+    ctx.font = `${fontPx}px UthmanicWarsh, "Noto Naskh Arabic", serif`;
+    ctx.fillStyle = "#14120e"; ctx.textBaseline = "middle";
+    b.lines.forEach((line, li) => {
+      const cy = y + lineH / 2;
+      const gaps = line.tokens.length - 1;
+      const isLast = li === b.lines.length - 1;
+      let extra = 0, startX = W - contentX;
+      if (!isLast && gaps > 0) {
+        extra = Math.min(30, Math.max(0, (contentW - line.width) / gaps));
+        startX -= Math.max(0, contentW - line.width - extra * gaps) / 2;
+      } else if (isLast) {
+        startX -= Math.max(0, contentW - line.width) / 2;
+      }
+      let x = startX;
+      for (const t of line.tokens) {
+        if (t.mark !== undefined) {
+          drawAyahMedallion(ctx, x - t.width / 2, cy, t.mark);
+          ctx.font = `${fontPx}px UthmanicWarsh, "Noto Naskh Arabic", serif`;
+          ctx.fillStyle = "#14120e";
+        } else {
+          ctx.textAlign = "right";
+          ctx.fillText(t.word, x, cy);
+        }
+        x -= t.width + spaceW + extra;
+      }
+      y += lineH;
+    });
+    y += 26;
+  }
+  /* خراطيش الأسفل: الحزب ورقم الصفحة، وجهة الرقم تتبدل فردي/زوجي كالمطبوع */
+  ctx.font = '600 37px "Noto Naskh Arabic", serif';
+  const fy = H - 104;
+  const rightCx = W - contentX - 130, leftCx = contentX + 130;
+  if (d.page % 2) {
+    drawCartouche(ctx, rightCx, fy, arNum(d.page));
+    drawCartouche(ctx, leftCx, fy, `الحزب ${arNum(d.hizb)}`);
+  } else {
+    drawCartouche(ctx, leftCx, fy, arNum(d.page));
+    drawCartouche(ctx, rightCx, fy, `الحزب ${arNum(d.hizb)}`);
+  }
+  return canvas;
+}
+function showPageImageFallback(url, file) {
+  const old = document.querySelector(".img-modal");
+  if (old) old.remove();
+  const modal = document.createElement("div");
+  modal.className = "img-modal";
+  modal.innerHTML = `
+    <img src="${url}" alt="صورة صفحة المصحف">
+    <p>اضغط مطوّلاً على الصورة واختر «حفظ الصورة»، أو استعمل الزرين:</p>
+    <div class="row">
+      <button class="btn" data-act="share">مشاركة / حفظ</button>
+      <a class="btn alt" href="${url}" download="${file.name}" style="text-decoration:none">تنزيل الصورة</a>
+      <button class="btn alt" data-act="close">إغلاق</button>
+    </div>`;
+  document.body.appendChild(modal);
+  modal.querySelector('[data-act="close"]').onclick = () => modal.remove();
+  modal.querySelector('[data-act="share"]').onclick = async () => {
+    try {
+      if (navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file], title: "صفحة من المصحف — رواية ورش" });
+      }
+    } catch (e) { /* يبقى الضغط المطوّل والتنزيل متاحين */ }
+  };
+}
+async function downloadPageImage() {
+  const d = currentPageData;
+  if (!d) return;
+  const btn = document.getElementById("dlPage");
+  const status = document.getElementById("dlStatus");
+  const oldText = btn?.textContent;
+  if (btn) { btn.disabled = true; btn.textContent = "جارٍ تجهيز الصورة…"; }
+  try {
+    if (document.fonts?.load) {
+      await Promise.all([
+        document.fonts.load('64px UthmanicWarsh'),
+        document.fonts.load('700 34px "Noto Naskh Arabic"'),
+      ]);
+      await document.fonts.ready;
+    }
+    const canvas = renderPageCanvas(d);
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+    if (!blob) throw new Error("canvas");
+    let file = null;
+    try { file = new File([blob], `mushaf-warsh-page-${d.page}.png`, { type: "image/png" }); } catch (e) {}
+    if (file && navigator.canShare?.({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: `صفحة ${arNum(d.page)} من المصحف — رواية ورش` });
+        if (status) status.textContent = "اختر «حفظ الصورة» أو «حفظ في الملفات» من قائمة المشاركة.";
+        return;
+      } catch (e) {
+        if (e?.name === "AbortError") return; /* ألغى بنفسه */
+        /* المشاركة تعذّرت (قيود المتصفح): نعرض الصورة للحفظ المطوّل */
+        showPageImageFallback(URL.createObjectURL(blob), file);
+        return;
+      }
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = file?.name || `mushaf-warsh-page-${d.page}.png`;
+    document.body.appendChild(a); a.click(); a.remove();
+    if (status) status.textContent = "نُزّلت صورة الصفحة. إن لم تجدها، اضغط «تحميل الصورة» مرة أخرى.";
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch (e) {
+    if (status) status.textContent = "تعذّر تجهيز الصورة الآن. تحقق من الاتصال ثم حاول مرة أخرى.";
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = oldText; }
+  }
+}
+
 /* الصوت في أيقونته وحدها: تلاوة مصرّح بأنها ورش من طريق الأزرق وكاملة،
    تُبث من خوادم المصدر مع نسبة القارئ، وزر «تحميل» يفتح ملف السورة نفسه
    عند المصدر ليحفظه من يشاء. لا نستضيف الصوت عندنا. */
@@ -382,11 +701,13 @@ async function loadAudioRecitation() {
 }
 async function viewAudio() {
   setTab("mushaf");
+  setBack(viewHome);
   app.innerHTML = `<div class="loading">جارٍ جلب التلاوة برواية ورش…</div>`;
   try {
     await loadMeta();
     const { base, reciter } = await loadAudioRecitation();
     app.innerHTML = `
+      ${BACK_HOME}
       <div class="card"><h2>القرآن بالصوت</h2>
       <p class="meta">التلاوة${reciter ? ": " + esc(reciter) : " من مصدر التلاوات الصوتية"} — ورش عن نافع من طريق الأزرق، سورة سورة. اضغط «استمع» للتشغيل، و«تحميل» لحفظ ملف السورة عندك (ملفات السور الطويلة كبيرة الحجم).</p>
       <input type="search" id="q" placeholder="ابحث عن سورة بالاسم أو الرقم…"></div>
@@ -399,11 +720,13 @@ async function viewAudio() {
         return `<div class="card">
           <div class="audio-row">
             <span class="grow"><span class="num">${arNum(x.number)}</span><b>سورة ${esc(x.name)}</b></span>
-            <a class="dl" href="${esc(file)}" download>تحميل</a>
+            <button class="dl" data-dl="${esc(file)}">تحميل</button>
           </div>
           <audio controls preload="none" src="${esc(file)}"></audio>
+          <p class="meta dl-hint">للحفظ في آيفون: اضغط «تحميل» فيفتح الملف، ثم اضغط مطوّلاً أو زر المشاركة واختر «حفظ في الملفات». وفي الحاسوب يُفتح الملف لحفظه مباشرة.</p>
         </div>`;
       }).join("") || `<div class="card">لا توجد سورة بهذا الاسم.</div>`;
+      list.querySelectorAll("[data-dl]").forEach((b) => b.onclick = () => openAudioDownload(b.dataset.dl));
     };
     render("");
     document.getElementById("q").oninput = (e) => render(e.target.value.trim());
@@ -417,10 +740,12 @@ function tafsirSourceButtons() {
     `<button class="btn ${s.id === tafsirBookId ? "on" : "alt"}" data-book="${s.id}" title="${esc(s.note)}">${esc(s.label)}</button>`).join("");
 }
 async function viewTafsirPicker() {
+  setBack(viewHome);
   app.innerHTML = `<div class="loading">جارٍ التحميل…</div>`;
   try {
     await loadMeta();
     app.innerHTML = `
+      ${BACK_HOME}
       <div class="card"><h2>التفسير على المذهب المالكي</h2>
       <p class="meta">التفسير الأساسي: الثعالبي الجزائري «الجواهر الحسان»، وزر «أحكام القرطبي» لطبقة الأحكام والفقه. اختر السورة والآية بترقيم ورش.</p>
       <div id="books">${tafsirSourceButtons()}</div>
@@ -442,6 +767,7 @@ async function viewTafsirPicker() {
 async function viewTafsir(surah, warshAyah, backPage) {
   document.body.classList.remove("reader");
   setTab("tafsir");
+  setBack(() => viewPage(backPage || SURAH_FIRST_PAGE[surah - 1]));
   app.innerHTML = `<div class="loading">جارٍ جلب التفسير من مصدره…</div>`;
   try {
     await loadMeta();
@@ -460,7 +786,7 @@ async function viewTafsir(surah, warshAyah, backPage) {
     const meta = surahsMeta.find((s) => s.number === surah);
     const src = TAFSIR_SOURCES.find((s) => s.id === tafsirBookId);
     app.innerHTML = `
-      <button class="btn alt" id="back">→ رجوع للمصحف</button>
+      <button class="btn alt back-btn" id="back">→ العودة إلى المصحف</button>
       <div class="card">
         <h2>تفسير سورة ${esc(meta?.name || surah)} — الآية ${warshAyah} عند ورش</h2>
         <div class="bismillah" style="font-size:24px">${esc(ayah.text)}</div>
@@ -499,11 +825,14 @@ function arabicGrade(g) {
 /* ---------- موطأ الإمام مالك ---------- */
 let muwatta = null, muwattaShown = 20;
 async function viewMuwatta() {
+  document.body.classList.remove("reader");
+  setBack(viewHome);
   app.innerHTML = `<div class="loading">جارٍ جلب الموطأ من مصدره…</div>`;
   try {
     if (!muwatta) muwatta = await getJSON(HADITH + ".json");
     const sections = Object.fromEntries(["", "أوقات الصلاة", "الطهارة", "الصلاة", "السهو في الصلاة", "الجمعة", "الصلاة في رمضان", "صلاة الليل", "صلاة الجماعة", "قصر الصلاة", "العيدان", "صلاة الخوف", "صلاة الكسوف", "الاستسقاء", "القبلة", "القرآن", "الجنائز", "الزكاة", "الصيام", "الاعتكاف في رمضان", "الحج", "الجهاد", "النذور والأيمان", "الضحايا", "الذبائح", "الصيد", "العقيقة", "الفرائض", "النكاح", "الطلاق", "الرضاع", "البيوع", "القراض", "المساقاة", "كراء الأرض", "الشفعة", "الأقضية", "الوصايا", "العتق والولاء", "المكاتب", "المدبر", "الحدود", "الأشربة", "العقول", "القسامة", "المدينة", "القدر", "حسن الخلق", "اللباس", "صفة النبي صلى الله عليه وسلم", "العين", "الشعر", "الرؤيا", "السلام", "الجامع", "البيعة", "الكلام", "جهنم", "الصدقة", "العلم", "دعوة المظلوم", "أسماء النبي صلى الله عليه وسلم"].map((v,i)=>[i,v]).filter(([i,v])=>i>0));
     app.innerHTML = `
+      ${BACK_HOME}
       <div class="card"><h2>موطأ الإمام مالك</h2>
       <p class="meta">النص العربي من قاعدة بيانات الحديث، طبعة الموطأ العربية. الموطأ فيه المرفوع والموقوف والمرسل والبلاغات وأقوال مالك، فلا يُقال إن كله صحيح؛ الدرجة المعروضة كما هي عند المصدر وباسم صاحبها.</p>
       <select id="section"><option value="">كل الكتب</option>
@@ -669,7 +998,9 @@ function wireCounters() {
 }
 function viewDuas(focus) {
   setTab("duas");
+  setBack(viewHome);
   app.innerHTML = `
+    ${BACK_HOME}
     <div class="card"><h2>الأدعية والأذكار</h2>
     <p class="meta">اختر الباب. كل دعاء يظهر بنصه كما هو عند مصدره، مع مرجعه وتخريجه.</p></div>
     ${DUA_CATEGORIES.map((c) => `
@@ -687,6 +1018,7 @@ const QURANIC_DUAS = [
 ];
 async function viewDuaCategory(cat) {
   setTab("duas");
+  setBack(() => viewDuas());
   const meta = DUA_CATEGORIES.find((c) => c.id === cat);
   app.innerHTML = `<div class="loading">جارٍ جلب «${esc(meta.title)}» من مصدرها…</div>`;
   try {
@@ -742,7 +1074,7 @@ async function viewDuaCategory(cat) {
         </div>`).join("");
     }
     app.innerHTML = `
-      <button class="btn alt" id="back">→ كل أبواب الأدعية</button>
+      <button class="btn alt back-btn" id="back">→ العودة إلى أبواب الأدعية</button>
       <div class="card"><h2>${esc(meta.title)}</h2><p class="meta">${esc(note)}</p></div>
       ${cards || `<div class="card">لا يوجد محتوى في هذا الباب الآن.</div>`}`;
     document.getElementById("back").onclick = () => viewDuas();
@@ -754,7 +1086,9 @@ async function viewAdhkar(kind) { viewDuaCategory(kind || adhkarKind); }
 
 /* ---------- المصادر ---------- */
 function viewSources() {
-  app.innerHTML = `<div class="card src"><h2>المصادر والتراخيص</h2>
+  document.body.classList.remove("reader");
+  setBack(viewHome);
+  app.innerHTML = `${BACK_HOME}<div class="card src"><h2>المصادر والتراخيص</h2>
   <ul>
     <li><b>نص المصحف ورش والتفسير:</b> <a href="https://quranpedia.net">الموسوعة القرآنية</a> عبر واجهتها الحية. الاستعمال داخل التطبيقات والبوتات مجاني عندهم، والنص يُصحَّح عندهم باستمرار فلا نجمّد نسخة منه.</li>
     <li><b>التفسير:</b> الأساسي الثعالبي الجزائري «الجواهر الحسان» (339) لكل آية، و«أحكام القرطبي» (366) طبقة ثانية للأحكام والفقه. لم يُدرج تفسير ابن عاشور لأن حقوق طبعته غير واضحة.</li>
