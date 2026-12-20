@@ -74,6 +74,7 @@ function mainKeyboard(env) {
   };
 }
 const WELCOME =
+  "السلام عليكم ورحمة الله وبركاته\n\n" +
   "القرآن الكريم\n" +
   "رواية ورش عن نافع · تفسير على المذهب المالكي · موطأ الإمام مالك · الأدعية والأذكار\n\n" +
   "تطبيق مجاني بالكامل، بلا إعلانات. افتح التطبيق للقراءة والاستماع، أو اختر قسماً من هنا.";
@@ -123,7 +124,7 @@ async function sendMuwatta(env, chatId) {
   if (!hadiths.length) throw new Error("empty section");
   const day = Math.floor(Date.now() / 86400000);
   const h = hadiths[day % hadiths.length];
-  const grades = (h.grades || []).map((g) => `الدرجة عند ${g.name === "Salim al-Hilali" ? "سليم الهلالي" : g.name}: ${{Sahih:"صحيح",Daif:"ضعيف",Hasan:"حسن"}[g.grade] || g.grade}`).join("\n");
+  const grades = (h.grades || []).map((g) => `الدرجة عند ${g.name === "Salim al-Hilali" ? "سليم الهلالي" : "المحقّق عند المصدر"}: ${{Sahih:"صحيح",Daif:"ضعيف",Hasan:"حسن"}[g.grade] || "كما هي عند المصدر"}`).join("\n");
   await send(env, chatId,
     `موطأ الإمام مالك — الكتاب ${h.reference?.book}، الحديث ${h.reference?.hadith}\n\n${h.text}\n\n${grades}\n` +
     "الموطأ فيه المرفوع والموقوف والمرسل والبلاغات، فلا يُقال إن كله صحيح.\n" +
@@ -183,7 +184,7 @@ async function sendDuaCategory(env, chatId, cat) {
   const slug = { after: "dhikr-after-salah", daily: "daily-dua", selected: "selected-dua" }[cat];
   const label = DUA_CATEGORIES.find((c) => c.id === cat)?.label || "الأدعية";
   const rows = (await getJSON(`${DUA_DHIKR}/${slug}/en.json`)).slice(0, 5);
-  const body = rows.map((d) => `${d.arabic}${d.notes ? "\n(" + d.notes.replace(/Read\s*(\d+)x/i, "يُقرأ $1 مرات") + ")" : ""}${d.source ? "\nالمصدر: " + d.source.replace(/^HR\.\s*/i,"رواه ").replace(/al-Bukhari|Bukhari|al-Bukari/gi,"البخاري").replace(/Muslim/gi,"مسلم").replace(/at-Tirmidzi|at-Tirmidhi/gi,"الترمذي").replace(/Abu Dawud|Abu Daud/gi,"أبو داود").replace(/Ibn Majah/gi,"ابن ماجه").replace(/an-Nasa'i|an-Nasai/gi,"النسائي").replace(/Ahmad/gi,"أحمد").replace(/QS\. Al-Baqarah:/gi,"سورة البقرة، الآية").replace(/QS\. Ali Imran:/gi,"سورة آل عمران، الآية").replace(/No\./gi,"رقم").replace(/\band\b/gi,"و") : ""}`).join("\n\n");
+  const body = rows.map((d) => `${d.arabic}${/Read\s*(\d+)x/i.test(d.notes || "") ? "\n(يُقرأ " + d.notes.match(/Read\s*(\d+)x/i)[1] + " مرات)" : ""}${d.source ? "\nالمصدر: " + d.source.replace(/^HR\.\s*/i,"رواه ").replace(/al-Bukhari|Bukhari|al-Bukari/gi,"البخاري").replace(/Muslim/gi,"مسلم").replace(/at-Tirmidzi|at-Tirmidhi/gi,"الترمذي").replace(/Abu Dawud|Abu Daud/gi,"أبو داود").replace(/Ibn Majah/gi,"ابن ماجه").replace(/an-Nasa'i|an-Nasai/gi,"النسائي").replace(/Ahmad/gi,"أحمد").replace(/QS\. Al-Baqarah:/gi,"سورة البقرة، الآية").replace(/QS\. Ali Imran:/gi,"سورة آل عمران، الآية").replace(/No\./gi,"رقم").replace(/\band\b/gi,"و").replace(/[A-Za-z][A-Za-z'’.-]*/g,"").replace(/\s{2,}/g," ").trim() : ""}`).join("\n\n");
   await send(env, chatId,
     `${label} — أول ${rows.length}:\n\n${body}\n\nالباقي كاملاً في التطبيق.\nالمصدر: مجموعة الأدعية والأذكار مفتوحة الرخصة.`,
     duasKeyboard(env));
