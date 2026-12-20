@@ -46,6 +46,7 @@ a{color:var(--emerald2)}
 .src li{margin:0 0 12px;line-height:2}
 .hero{background-color:var(--emerald);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='.20' stroke-width='1.4'%3E%3Cpath d='M48 6 L58 38 L90 48 L58 58 L48 90 L38 58 L6 48 L38 38 Z'/%3E%3Ccircle cx='48' cy='48' r='13'/%3E%3Cpath d='M0 48 H24 M72 48 H96 M48 0 V24 M48 72 V96'/%3E%3C/g%3E%3C/svg%3E");border:2px solid var(--gold);border-radius:120px 120px 22px 22px;color:#fffdf8;text-align:center;padding:38px 20px 28px;margin:4px 0 18px}
 .hero .arch-icon{width:92px;height:92px;margin:0 auto 8px;color:var(--gold)}
+.hero .salam{color:#fffdf8;font-size:calc(30px*var(--fs));font-weight:700;line-height:1.7;margin:0 0 10px}
 .hero h2{color:#fffdf8;font-size:calc(34px*var(--fs));margin:0}
 .hero p{color:#e7ddc8;margin:6px 0 0;font-size:calc(18px*var(--fs))}
 .home-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -161,6 +162,7 @@ function viewHome() {
   ];
   app.innerHTML = `
     <section class="hero">
+      <p class="salam">السلام عليكم ورحمة الله وبركاته</p>
       <div class="arch-icon">${ICONS.mushaf}</div>
       <h2>القرآن الكريم</h2>
       <p>رواية ورش عن نافع · تفسير مالكي · أدعية وأذكار</p>
@@ -233,7 +235,7 @@ async function viewSurah(n) {
         <h2 style="text-align:center">سورة ${esc(meta?.name || n)}</h2>
         <p class="meta" style="text-align:center">رواية ورش عن نافع · ${ayahs.length} آية في هذا المصحف</p>
         ${audio ? `<audio controls preload="none" src="${esc(audio.url)}"></audio>
-        <p class="meta">التلاوة: ${esc(audio.reciter)} — ورش عن نافع من طريق الأزرق، للسورة كاملة.</p>`
+        <p class="meta">التلاوة${audio.reciter ? ": " + esc(audio.reciter) : " من مصدر التلاوات الصوتية"} — ورش عن نافع من طريق الأزرق، للسورة كاملة.</p>`
         : `<p class="meta">الصوت غير متاح لهذه السورة الآن من مصدره.</p>`}
         ${n !== 9 && bismillah ? `<div class="bismillah">${esc(bismillah)}</div>` : ""}
         <div>${ayahs.map((a) => `<span class="ayah" data-ayah="${a.number}" title="اضغط للتفسير">${esc(a.text)} <span class="mark">﴿${a.number}﴾</span></span>`).join(" ")}</div>
@@ -253,7 +255,8 @@ async function warshAudio(surah) {
   if (!rec) return null;
   const file = await getJSON(`${MP3}/recitations/${rec.code}/surahs/${surah}`);
   const url = file?.data?.files?.original?.url;
-  return url ? { url, reciter: rec.reciter.name } : null;
+  const reciterName = rec.reciter?.name || "";
+  return url ? { url, reciter: /[\u0600-\u06FF]/.test(reciterName) ? reciterName : "" } : null;
 }
 
 /* ---------- التفسير المالكي (المصدر قابل للتبديل) ---------- */
@@ -338,7 +341,7 @@ function arabicGrade(g) {
     "Mauquf Hasan Lighairihi":"موقوف حسن لغيره","Maqtu Sahih":"مقطوع صحيح","Maqtu Daif":"مقطوع ضعيف",
     "Maqtu Hasan":"مقطوع حسن","Maqtu Sahih Lighairihi":"مقطوع صحيح لغيره","Shadh, Sahih":"شاذ، صحيح",
     "Isnaad Daif":"إسناده ضعيف","Mursal Sahih Isnaad":"مرسل صحيح الإسناد" };
-  return `الدرجة عند ${names[g.name] || g.name}: ${grades[g.grade] || g.grade}`;
+  return `الدرجة عند ${names[g.name] || "المحقّق عند المصدر"}: ${grades[g.grade] || "كما هي عند المصدر"}`;
 }
 /* ---------- موطأ الإمام مالك ---------- */
 let muwatta = null, muwattaShown = 20;
@@ -485,7 +488,10 @@ function arabicSource(src) {
     .replace(/in the Sunan/gi, "في السنن")
     .replace(/al-Mustadrak/gi, "المستدرك")
     .replace(/in Mustadrak/gi, "في المستدرك")
-    .replace(/in/gi, "في");
+    .replace(/\bin\b/gi, "في")
+    .replace(/[A-Za-z][A-Za-z'’.-]*/g, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
 }
 function countFromNotes(notes) {
   const m = String(notes || "").match(/(\d+)\s*x/i);
@@ -602,7 +608,7 @@ function viewSources() {
     <li><b>الصوت وأسماء السور:</b> موقع المصحف الصوتي — تلاوة مصرّح بأنها ورش عن نافع من طريق الأزرق، تُبث من خوادمهم مع نسبة القارئ.</li>
     <li><b>الموطأ:</b> قاعدة بيانات الحديث، طبعة الموطأ العربية، مع المرجع والدرجة كما هي عندهم.</li>
     <li><b>أذكار الصباح والمساء:</b> قاعدة بيانات أذكار الصباح والمساء مفتوحة الرخصة، بالنص والعدد والفضل والتخريج.</li>
-    <li><b>أذكار بعد الصلاة والأدعية اليومية والمختارة:</b> مجموعة «الأدعية والأذكار» مفتوحة الرخصة (fitrahive/dua-dhikr)، بالنص العربي والتخريج كما هما عندها، والعناوين العربية للتنظيم فقط. لم يُضمَّن كتاب «حصن المسلم» كاملاً لعدم وضوح ترخيص إعادة نشره.</li>
+    <li><b>أذكار بعد الصلاة والأدعية اليومية والمختارة:</b> مجموعة «الأدعية والأذكار» مفتوحة الرخصة، بالنص العربي والتخريج كما هما عندها، والعناوين العربية للتنظيم فقط. لم يُضمَّن كتاب «حصن المسلم» كاملاً لعدم وضوح ترخيص إعادة نشره.</li>
     <li><b>الأدعية القرآنية:</b> آيات مختارة تُجلب من مصحف ورش نفسه مع مرجعها عند ورش وحفص.</li>
     <li><b>أدعية الموطأ:</b> أحاديث الدعاء من الموطأ بنصها ومرجعها ودرجتها.</li>
   </ul>
