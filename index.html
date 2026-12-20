@@ -8,53 +8,75 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:'UthmanicWarsh';src:url('https://quranpedia.net/assets/fonts/arabic/UthmanicWarsh-v-3.0.woff2') format('woff2');font-display:swap}
+:root{--fs:1;--emerald:#0d4d2e;--emerald2:#14532d;--gold:#c9a227;--cream:#faf7f0;--ink:#22201b;--muted:#5f5747}
 *{box-sizing:border-box}html,body{margin:0;padding:0}
-body{font-family:'Noto Naskh Arabic',serif;background:#faf7f0;color:#22201b;padding-bottom:76px}
-header{background:#fffdf8;border-bottom:2px solid #c9a227;padding:18px 16px 12px;text-align:center;position:sticky;top:0;z-index:5}
-header h1{font-family:Amiri,serif;margin:0;font-size:30px;color:#14532d}
-header p{margin:4px 0 0;color:#6b6250;font-size:14px}
-main{max-width:760px;margin:0 auto;padding:14px}
-.card{background:#fff;border:1px solid #e7ddc8;border-radius:14px;padding:14px;margin:0 0 12px;box-shadow:0 1px 3px rgba(60,50,20,.06)}
-input[type=search],select{width:100%;padding:11px 12px;border:1px solid #d8cba6;border-radius:10px;font:inherit;background:#fff;margin:0 0 12px}
-.surah{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:right;background:#fff;border:1px solid #e7ddc8;border-radius:12px;padding:12px 14px;margin:0 0 8px;font:inherit;cursor:pointer}
-.surah b{font-family:Amiri,serif;font-size:20px;color:#14532d}
-.surah span{color:#6b6250;font-size:13px}
-.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1.5px solid #c9a227;border-radius:50%;color:#14532d;font-weight:700;margin-inline-end:10px}
-.bismillah{font-family:'UthmanicWarsh',Amiri,serif;text-align:center;font-size:26px;margin:10px 0 16px;color:#14532d}
-.ayah{font-family:'UthmanicWarsh',Amiri,serif;font-size:27px;line-height:2.1;text-align:justify;cursor:pointer;border-radius:10px;padding:2px 6px}
+body{font-family:'Noto Naskh Arabic',serif;background:var(--cream);color:var(--ink);font-size:calc(19px*var(--fs));line-height:1.9;padding-bottom:92px}
+header{background-color:var(--emerald);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='.20' stroke-width='1.4'%3E%3Cpath d='M48 6 L58 38 L90 48 L58 58 L48 90 L38 58 L6 48 L38 38 Z'/%3E%3Ccircle cx='48' cy='48' r='13'/%3E%3Cpath d='M0 48 H24 M72 48 H96 M48 0 V24 M48 72 V96'/%3E%3C/g%3E%3C/svg%3E");color:#fffdf8;border-bottom:3px solid var(--gold);padding:20px 16px 14px;text-align:center;position:sticky;top:0;z-index:5}
+header h1{font-family:'Noto Naskh Arabic',serif;margin:0;font-size:calc(32px*var(--fs));line-height:1.4;color:#fffdf8}
+header p{margin:2px 0 8px;color:#e7ddc8;font-size:calc(16px*var(--fs))}
+.fontctl{display:flex;gap:8px;justify-content:center;align-items:center}
+.fontctl button{min-width:56px;min-height:48px;border:1.5px solid var(--gold);background:rgba(255,253,248,.08);color:#fffdf8;border-radius:12px;font:inherit;font-size:20px;cursor:pointer;padding:6px 14px}
+.fontctl span{color:#e7ddc8;font-size:15px}
+main{max-width:780px;margin:0 auto;padding:16px 14px}
+.card{background:#fffdf8;border:1px solid #e7ddc8;border-radius:16px;padding:18px;margin:0 0 14px;box-shadow:0 1px 3px rgba(60,50,20,.06)}
+input[type=search],select{width:100%;min-height:56px;padding:12px 14px;border:1.5px solid #d8cba6;border-radius:12px;font:inherit;background:#fff;margin:0 0 12px;color:var(--ink)}
+.surah{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:64px;text-align:right;background:#fffdf8;border:1px solid #e7ddc8;border-radius:14px;padding:14px 16px;margin:0 0 10px;font:inherit;cursor:pointer;color:var(--ink)}
+.surah b{font-size:calc(21px*var(--fs));color:var(--emerald2)}
+.surah span{color:var(--muted);font-size:calc(15px*var(--fs))}
+.num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1.5px solid var(--gold);border-radius:50%;color:var(--emerald2);font-weight:700;margin-inline-end:10px}
+.bismillah{font-family:'UthmanicWarsh','Noto Naskh Arabic',serif;text-align:center;font-size:calc(28px*var(--fs));line-height:2;margin:10px 0 16px;color:var(--emerald2)}
+.ayah{font-family:'UthmanicWarsh','Noto Naskh Arabic',serif;font-size:calc(29px*var(--fs));line-height:2.15;text-align:justify;cursor:pointer;border-radius:10px;padding:2px 6px}
 .ayah:hover{background:#f3ecd9}
-.ayah .mark{color:#b8860b;font-size:20px;white-space:nowrap}
-h2{font-family:Amiri,serif;color:#14532d;margin:6px 0 10px}
-.meta{color:#6b6250;font-size:13px}
-.btn{display:inline-block;background:#14532d;color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer;margin:4px 0 4px 6px}
-.btn.alt{background:#fff;color:#14532d;border:1px solid #14532d}
-.btn.on{background:#c9a227;color:#22201b}
+.ayah .mark{color:#9a7b12;font-size:calc(21px*var(--fs));white-space:nowrap}
+h2{font-family:'Noto Naskh Arabic',serif;color:var(--emerald2);margin:6px 0 10px;font-size:calc(25px*var(--fs));line-height:1.6}
+.meta{color:var(--muted);font-size:calc(16px*var(--fs));line-height:1.9}
+.btn{display:inline-block;min-height:54px;background:var(--emerald2);color:#fff;border:0;border-radius:12px;padding:12px 20px;font:inherit;font-size:calc(18px*var(--fs));cursor:pointer;margin:4px 0 4px 6px}
+.btn.alt{background:#fffdf8;color:var(--emerald2);border:1.5px solid var(--emerald2)}
+.btn.on{background:var(--gold);color:#22201b}
 audio{width:100%;margin:8px 0}
-.tafsir-text,.hadith-text,.dhikr-text{font-size:19px;line-height:2;text-align:justify;white-space:pre-wrap}
-.dhikr-text{font-family:Amiri,serif;font-size:23px}
-.counter{font-size:15px}
-.err{background:#fdf0ef;border:1px solid #e0a49e;color:#7a231a;border-radius:12px;padding:14px}
-.loading{text-align:center;color:#6b6250;padding:26px}
-nav{position:fixed;bottom:0;right:0;left:0;background:#fffdf8;border-top:1px solid #e7ddc8;display:flex;z-index:6}
-nav button{flex:1;background:none;border:0;font:inherit;font-size:14px;padding:10px 2px 12px;cursor:pointer;color:#6b6250}
-nav button.on{color:#14532d;font-weight:700;border-top:3px solid #c9a227}
-a{color:#14532d}
-.src li{margin:0 0 10px;line-height:1.9}
+.tafsir-text,.hadith-text,.dhikr-text{font-size:calc(21px*var(--fs));line-height:2.05;text-align:justify;white-space:pre-wrap}
+.dhikr-text{font-size:calc(24px*var(--fs))}
+.dua-title{font-weight:700;color:var(--emerald2);font-size:calc(20px*var(--fs));margin:0 0 6px}
+.err{background:#fdf0ef;border:1px solid #e0a49e;color:#7a231a;border-radius:14px;padding:16px}
+.loading{text-align:center;color:var(--muted);padding:30px;font-size:calc(19px*var(--fs))}
+nav{position:fixed;bottom:0;right:0;left:0;background:#fffdf8;border-top:1.5px solid #e7ddc8;display:flex;z-index:6}
+nav button{flex:1;background:none;border:0;font:inherit;font-size:calc(16px*var(--fs));min-height:68px;padding:10px 2px 12px;cursor:pointer;color:var(--muted)}
+nav button.on{color:var(--emerald2);font-weight:700;border-top:4px solid var(--gold)}
+a{color:var(--emerald2)}
+.src li{margin:0 0 12px;line-height:2}
+.hero{background-color:var(--emerald);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='.20' stroke-width='1.4'%3E%3Cpath d='M48 6 L58 38 L90 48 L58 58 L48 90 L38 58 L6 48 L38 38 Z'/%3E%3Ccircle cx='48' cy='48' r='13'/%3E%3Cpath d='M0 48 H24 M72 48 H96 M48 0 V24 M48 72 V96'/%3E%3C/g%3E%3C/svg%3E");border:2px solid var(--gold);border-radius:120px 120px 22px 22px;color:#fffdf8;text-align:center;padding:38px 20px 28px;margin:4px 0 18px}
+.hero .arch-icon{width:92px;height:92px;margin:0 auto 8px;color:var(--gold)}
+.hero h2{color:#fffdf8;font-size:calc(34px*var(--fs));margin:0}
+.hero p{color:#e7ddc8;margin:6px 0 0;font-size:calc(18px*var(--fs))}
+.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.home-card{background:#fffdf8;border:1.5px solid #e7ddc8;border-top:4px solid var(--gold);border-radius:18px;padding:22px 14px 18px;text-align:center;font:inherit;cursor:pointer;color:var(--ink);min-height:178px;box-shadow:0 2px 6px rgba(60,50,20,.07)}
+.home-card:active{background:#f3ecd9}
+.home-card svg{width:64px;height:64px;color:var(--emerald2);margin-bottom:8px}
+.home-card b{display:block;font-size:calc(23px*var(--fs));line-height:1.5;color:var(--emerald2)}
+.home-card span{display:block;color:var(--muted);font-size:calc(16px*var(--fs));line-height:1.8;margin-top:4px}
+.cat-btn{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:70px;text-align:right;background:#fffdf8;border:1.5px solid #e7ddc8;border-radius:16px;padding:16px 18px;margin:0 0 12px;font:inherit;cursor:pointer;color:var(--ink)}
+.cat-btn b{font-size:calc(22px*var(--fs));color:var(--emerald2)}
+.cat-btn span{color:var(--muted);font-size:calc(16px*var(--fs))}
+@media (max-width:380px){.home-grid{grid-template-columns:1fr 1fr;gap:10px}.home-card{min-height:164px;padding:18px 8px 14px}}
 </style>
 </head>
 <body>
 <header>
   <h1>القرآن الكريم</h1>
-  <p>رواية ورش عن نافع · تفسير مالكي · موطأ الإمام مالك · الأذكار</p>
+  <p>رواية ورش عن نافع · تفسير مالكي · موطأ الإمام مالك · الأدعية والأذكار</p>
+  <div class="fontctl" aria-label="حجم الخط">
+    <button id="fontMinus" aria-label="تصغير الخط">أ−</button>
+    <span>حجم الخط</span>
+    <button id="fontPlus" aria-label="تكبير الخط">أ+</button>
+  </div>
 </header>
 <main id="app"><div class="loading">جارٍ التحميل…</div></main>
 <nav id="nav">
-  <button data-tab="mushaf" class="on">📖 المصحف</button>
-  <button data-tab="tafsir">📚 التفسير</button>
-  <button data-tab="muwatta">🕌 الموطأ</button>
-  <button data-tab="adhkar">🤲 الأذكار</button>
-  <button data-tab="sources">ℹ️ المصادر</button>
+  <button data-tab="home" class="on">الرئيسية</button>
+  <button data-tab="mushaf">القرآن الكريم</button>
+  <button data-tab="tafsir">التفسير</button>
+  <button data-tab="duas">الأدعية</button>
+  <button data-tab="muwatta">الموطأ</button>
 </nav>
 <script>
 "use strict";
@@ -64,12 +86,13 @@ const QP = "https://api.quranpedia.net/v1";           // مصحف ورش id=4 + 
 const MP3 = "https://api.mp3quran.net/v4";            // أسماء السور + الصوت (ورش/الأزرق)
 const HADITH = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-malik";
 const ADHKAR = "https://cdn.jsdelivr.net/gh/Seen-Arabic/Morning-And-Evening-Adhkar-DB@39d422fb3e3a6608b47a8f4e1040543220bfd215/ar.json";
+const DUA_DHIKR = "https://cdn.jsdelivr.net/gh/fitrahive/dua-dhikr@main/data/dua-dhikr"; // رخصة MIT، النص العربي والتخريج كما هما عند المصدر
 const WARSH_MUSHAF_ID = 4;
 /* التفسير المعتمد: الثعالبي الجزائري «الجواهر الحسان» هو التفسير الأساسي
    لكل آية، والقرطبي طبقة ثانية للأحكام والفقه بزر «أحكام القرطبي». */
 const TAFSIR_SOURCES = [
-  { id: 339, label: "📚 تفسير الثعالبي", note: "الثعالبي الجزائري — الجواهر الحسان في تفسير القرآن (مالكي، ت 875هـ): التفسير الأساسي" },
-  { id: 366, label: "⚖️ أحكام القرطبي", note: "القرطبي — الجامع لأحكام القرآن (مالكي، ت 671هـ): طبقة الأحكام والفقه" },
+  { id: 339, label: "تفسير الثعالبي", note: "الثعالبي الجزائري — الجواهر الحسان في تفسير القرآن (مالكي، ت 875هـ): التفسير الأساسي" },
+  { id: 366, label: "أحكام القرطبي", note: "القرطبي — الجامع لأحكام القرآن (مالكي، ت 671هـ): طبقة الأحكام والفقه" },
 ];
 let tafsirBookId = 339;
 const app = document.getElementById("app");
@@ -79,7 +102,7 @@ let surahsMeta = null, warshCounts = null, bismillah = "", currentSurah = null, 
 async function getJSON(url) {
   if (cache.has(url)) return cache.get(url);
   const res = await fetch(url, { signal: AbortSignal.timeout(12000) });
-  if (!res.ok) throw new Error("HTTP " + res.status);
+  if (!res.ok) throw new Error("تعذّر الاتصال بالمصدر");
   const data = await res.json();
   cache.set(url, data);
   return data;
@@ -102,8 +125,59 @@ document.getElementById("nav").addEventListener("click", (e) => {
   const tab = e.target.dataset?.tab;
   if (!tab) return;
   setTab(tab);
-  ({ mushaf: viewSurahList, tafsir: viewTafsirPicker, muwatta: viewMuwatta, adhkar: viewAdhkar, sources: viewSources })[tab]();
+  ({ home: viewHome, mushaf: viewSurahList, tafsir: viewTafsirPicker, muwatta: viewMuwatta, duas: viewDuas, adhkar: () => viewAdhkar("morning"), sources: viewSources })[tab]();
 });
+
+
+/* ---------- حجم الخط: واضح ومريح، خاصة لكبار السن ---------- */
+let fontScale = Number(localStorage.getItem("quran-font-scale") || 1);
+function applyFont() {
+  fontScale = Math.min(1.45, Math.max(0.9, fontScale));
+  document.documentElement.style.setProperty("--fs", fontScale);
+  localStorage.setItem("quran-font-scale", String(fontScale));
+}
+document.getElementById("fontPlus").onclick = () => { fontScale += 0.1; applyFont(); };
+document.getElementById("fontMinus").onclick = () => { fontScale -= 0.1; applyFont(); };
+applyFont();
+
+/* ---------- الصفحة الرئيسية: أيقونات عربية كبيرة على زخرفة إسلامية ---------- */
+const ICONS = {
+  mushaf: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 14c-5-4-12-6-20-6v40c8 0 15 2 20 6 5-4 12-6 20-6V8c-8 0-15 2-20 6Z"/><path d="M32 14v40"/><path d="M18 20c3 0 6 .7 8 2M18 28c3 0 6 .7 8 2M38 22c2-1.3 5-2 8-2M38 30c2-1.3 5-2 8-2"/></svg>',
+  tafsir: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 10h30a6 6 0 0 1 6 6v38H20a6 6 0 0 1-6-6Z"/><path d="M14 48a6 6 0 0 1 6-6h30"/><path d="M24 22h16M24 31h12"/></svg>',
+  duas: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 54V34c0-3 4-4 6-2l4 5V18c0-4 6-4 6 0v14l4-5c2-2 6-1 6 2v12c0 8-6 13-13 13S20 49 20 42Z"/><path d="M14 18c3-5 8-8 18-8s15 3 18 8"/></svg>',
+  muwatta: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 56V30M52 56V30M8 56h48"/><path d="M12 30c0-10 9-12 20-20 11 8 20 10 20 20"/><path d="M32 10V5M27 32v14a5 5 0 0 0 10 0V32"/></svg>',
+  adhkar: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="14" r="5"/><circle cx="18" cy="22" r="5"/><circle cx="46" cy="22" r="5"/><circle cx="14" cy="38" r="5"/><circle cx="50" cy="38" r="5"/><circle cx="24" cy="50" r="5"/><circle cx="40" cy="50" r="5"/><path d="M32 19v8"/></svg>',
+  sources: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="24"/><path d="M32 29v16"/><circle cx="32" cy="20" r="1.8" fill="currentColor"/></svg>',
+};
+function viewHome() {
+  setTab("home");
+  const cards = [
+    ["mushaf", "القرآن الكريم", "المصحف برواية ورش عن نافع"],
+    ["tafsir", "التفسير", "الثعالبي أساساً، والقرطبي للأحكام"],
+    ["duas", "الأدعية", "أدعية قرآنية ويومية ومختارة"],
+    ["muwatta", "الموطأ والحديث", "موطأ الإمام مالك"],
+    ["adhkar", "الأذكار", "أذكار الصباح والمساء وبعد الصلاة"],
+    ["sources", "المصادر", "من أين تأتي النصوص"],
+  ];
+  app.innerHTML = `
+    <section class="hero">
+      <div class="arch-icon">${ICONS.mushaf}</div>
+      <h2>القرآن الكريم</h2>
+      <p>رواية ورش عن نافع · تفسير مالكي · أدعية وأذكار</p>
+    </section>
+    <div class="home-grid">
+      ${cards.map(([tab, title, desc]) => `
+        <button class="home-card" data-go="${tab}">${ICONS[tab]}<b>${title}</b><span>${desc}</span></button>`).join("")}
+    </div>`;
+  app.querySelectorAll("[data-go]").forEach((b) => b.onclick = () => {
+    const tab = b.dataset.go;
+    if (tab === "adhkar") return viewDuas("adhkar");
+    if (tab === "sources") return viewSources();
+    setTab(tab);
+    ({ mushaf: viewSurahList, tafsir: viewTafsirPicker, muwatta: viewMuwatta, duas: () => viewDuas() })[tab]();
+  });
+  window.scrollTo(0, 0);
+}
 
 /* ---------- المصحف ورش ---------- */
 async function loadMeta() {
@@ -125,7 +199,7 @@ async function viewSurahList() {
     await loadMeta();
     app.innerHTML = `
       <div class="card"><h2>المصحف برواية ورش عن نافع</h2>
-      <p class="meta">النص من موسوعة القرآن (Quranpedia) — مصحف ورش. اضغط أي آية لعرض تفسيرها المالكي.</p></div>
+      <p class="meta">النص من الموسوعة القرآنية — مصحف ورش. اضغط أي آية لعرض تفسيرها المالكي.</p></div>
       <input type="search" id="q" placeholder="ابحث عن سورة بالاسم أو الرقم…">
       <div id="list"></div>`;
     const list = document.getElementById("list");
@@ -140,7 +214,7 @@ async function viewSurahList() {
     };
     render("");
     document.getElementById("q").oninput = (e) => render(e.target.value.trim());
-  } catch (e) { showError(e.message); }
+  } catch (e) { showError("تعذّر الاتصال بالمصدر"); }
 }
 async function viewSurah(n) {
   setTab("mushaf");
@@ -159,16 +233,16 @@ async function viewSurah(n) {
         <h2 style="text-align:center">سورة ${esc(meta?.name || n)}</h2>
         <p class="meta" style="text-align:center">رواية ورش عن نافع · ${ayahs.length} آية في هذا المصحف</p>
         ${audio ? `<audio controls preload="none" src="${esc(audio.url)}"></audio>
-        <p class="meta">التلاوة: ${esc(audio.reciter)} — ورش عن نافع من طريق الأزرق (mp3quran.net)، للسورة كاملة.</p>`
+        <p class="meta">التلاوة: ${esc(audio.reciter)} — ورش عن نافع من طريق الأزرق، للسورة كاملة.</p>`
         : `<p class="meta">الصوت غير متاح لهذه السورة الآن من مصدره.</p>`}
         ${n !== 9 && bismillah ? `<div class="bismillah">${esc(bismillah)}</div>` : ""}
         <div>${ayahs.map((a) => `<span class="ayah" data-ayah="${a.number}" title="اضغط للتفسير">${esc(a.text)} <span class="mark">﴿${a.number}﴾</span></span>`).join(" ")}</div>
-        <p class="meta">المصدر: Quranpedia — مصحف ورش (id=4). اضغط أي آية لعرض التفسير.</p>
+        <p class="meta">المصدر: الموسوعة القرآنية — مصحف ورش. اضغط أي آية لعرض التفسير.</p>
       </div>`;
     document.getElementById("back").onclick = viewSurahList;
     app.querySelectorAll(".ayah").forEach((el) => el.onclick = () => viewTafsir(n, Number(el.dataset.ayah)));
     window.scrollTo(0, 0);
-  } catch (e) { showError(e.message); }
+  } catch (e) { showError("تعذّر الاتصال بالمصدر"); }
 }
 /* الصوت: نختار فقط تلاوة مصرّحاً بأنها ورش من طريق الأزرق وكاملة،
    ونبثّ من رابط المصدر نفسه مع نسبة القارئ. */
@@ -208,7 +282,7 @@ async function viewTafsirPicker() {
       if (e.target.dataset.book) { tafsirBookId = Number(e.target.dataset.book); viewTafsirPicker(); }
     };
     document.getElementById("go").onclick = () => viewTafsir(Number(surahSel.value), Number(ayahSel.value));
-  } catch (e) { showError(e.message); }
+  } catch (e) { showError("تعذّر الاتصال بالمصدر"); }
 }
 async function viewTafsir(surah, warshAyah) {
   setTab("tafsir");
@@ -246,25 +320,36 @@ async function viewTafsir(surah, warshAyah) {
             <p class="meta">${c.part ? "الجزء " + esc(c.part) : ""}${c.page ? " · صفحة " + esc(c.page) : ""}${c.ayahs ? " · الآيات " + esc(c.ayahs) : ""}</p>`).join("<hr>")
           : `<p>لا يوجد نص تفسير لهذه الآية في هذا الكتاب عند المصدر.</p>`}
         </div>`).join("")}
-      <p class="meta">المصدر: Quranpedia — كتاب التفسير رقم ${tafsirBookId}، والنص كما هو عندهم.</p>`;
+      <p class="meta">المصدر: الموسوعة القرآنية، والنص كما هو عندهم.</p>`;
     document.getElementById("back").onclick = () => viewSurah(surah);
     document.getElementById("books").onclick = (e) => {
       if (e.target.dataset.book) { tafsirBookId = Number(e.target.dataset.book); viewTafsir(surah, warshAyah); }
     };
     window.scrollTo(0, 0);
-  } catch (e) { showError(e.message); }
+  } catch (e) { showError("تعذّر الاتصال بالمصدر"); }
 }
 
+
+function arabicGrade(g) {
+  const names = { "Salim al-Hilali": "سليم الهلالي" };
+  const grades = { "Sahih":"صحيح","Daif":"ضعيف","Hasan":"حسن","Shadh":"شاذ","Munkar":"منكر","Mawdu":"موضوع",
+    "Sahih Lighairihi":"صحيح لغيره","Hasan Lighairihi":"حسن لغيره","Mauquf Sahih":"موقوف صحيح","Mauquf Daif":"موقوف ضعيف",
+    "Mauquf Hasan":"موقوف حسن","Mauquf Munkar":"موقوف منكر","Mauquf Sahih Lighairihi":"موقوف صحيح لغيره",
+    "Mauquf Hasan Lighairihi":"موقوف حسن لغيره","Maqtu Sahih":"مقطوع صحيح","Maqtu Daif":"مقطوع ضعيف",
+    "Maqtu Hasan":"مقطوع حسن","Maqtu Sahih Lighairihi":"مقطوع صحيح لغيره","Shadh, Sahih":"شاذ، صحيح",
+    "Isnaad Daif":"إسناده ضعيف","Mursal Sahih Isnaad":"مرسل صحيح الإسناد" };
+  return `الدرجة عند ${names[g.name] || g.name}: ${grades[g.grade] || g.grade}`;
+}
 /* ---------- موطأ الإمام مالك ---------- */
 let muwatta = null, muwattaShown = 20;
 async function viewMuwatta() {
   app.innerHTML = `<div class="loading">جارٍ جلب الموطأ من مصدره…</div>`;
   try {
     if (!muwatta) muwatta = await getJSON(HADITH + ".json");
-    const sections = muwatta.metadata?.sections || muwatta.metadata?.section || {};
+    const sections = Object.fromEntries(["", "أوقات الصلاة", "الطهارة", "الصلاة", "السهو في الصلاة", "الجمعة", "الصلاة في رمضان", "صلاة الليل", "صلاة الجماعة", "قصر الصلاة", "العيدان", "صلاة الخوف", "صلاة الكسوف", "الاستسقاء", "القبلة", "القرآن", "الجنائز", "الزكاة", "الصيام", "الاعتكاف في رمضان", "الحج", "الجهاد", "النذور والأيمان", "الضحايا", "الذبائح", "الصيد", "العقيقة", "الفرائض", "النكاح", "الطلاق", "الرضاع", "البيوع", "القراض", "المساقاة", "كراء الأرض", "الشفعة", "الأقضية", "الوصايا", "العتق والولاء", "المكاتب", "المدبر", "الحدود", "الأشربة", "العقول", "القسامة", "المدينة", "القدر", "حسن الخلق", "اللباس", "صفة النبي صلى الله عليه وسلم", "العين", "الشعر", "الرؤيا", "السلام", "الجامع", "البيعة", "الكلام", "جهنم", "الصدقة", "العلم", "دعوة المظلوم", "أسماء النبي صلى الله عليه وسلم"].map((v,i)=>[i,v]).filter(([i,v])=>i>0));
     app.innerHTML = `
       <div class="card"><h2>موطأ الإمام مالك</h2>
-      <p class="meta">النص العربي من hadith-api (طبعة ara-malik). الموطأ فيه المرفوع والموقوف والمرسل والبلاغات وأقوال مالك، فلا يُقال إن كله صحيح؛ الدرجة المعروضة كما هي عند المصدر وباسم صاحبها.</p>
+      <p class="meta">النص العربي من قاعدة بيانات الحديث، طبعة الموطأ العربية. الموطأ فيه المرفوع والموقوف والمرسل والبلاغات وأقوال مالك، فلا يُقال إن كله صحيح؛ الدرجة المعروضة كما هي عند المصدر وباسم صاحبها.</p>
       <select id="section"><option value="">كل الكتب</option>
       ${Object.entries(sections).map(([k, v]) => `<option value="${k}">الكتاب ${k}: ${esc(v)}</option>`).join("")}</select>
       <input type="search" id="q" placeholder="ابحث في نص الحديث…"></div>
@@ -279,7 +364,7 @@ async function viewMuwatta() {
         <div class="card">
           <p class="meta">الموطأ — الكتاب ${esc(h.reference?.book)}، الحديث ${esc(h.reference?.hadith)} (رقمه العام عند المصدر: ${esc(h.hadithnumber)})</p>
           <div class="hadith-text">${esc(h.text)}</div>
-          ${(h.grades || []).map((g) => `<p class="meta">الدرجة عند ${esc(g.name)}: ${esc(g.grade)}</p>`).join("")}
+          ${(h.grades || []).map((g) => `<p class="meta">${esc(arabicGrade(g))}</p>`).join("")}
         </div>`).join("") || `<div class="card">لا توجد نتيجة.</div>`;
       document.getElementById("more").style.display = rows.length > muwattaShown ? "" : "none";
     };
@@ -287,55 +372,245 @@ async function viewMuwatta() {
     document.getElementById("q").oninput = () => { muwattaShown = 20; render(); };
     document.getElementById("more").onclick = () => { muwattaShown += 20; render(); };
     render();
-  } catch (e) { showError(e.message); }
+  } catch (e) { showError("تعذّر الاتصال بالمصدر"); }
 }
 
-/* ---------- أذكار الصباح والمساء ---------- */
+/* ---------- الأدعية والأذكار: فئات واسعة، نصوص حرفية من مصادرها ---------- */
 let adhkar = null, adhkarKind = "morning";
-async function viewAdhkar() {
-  app.innerHTML = `<div class="loading">جارٍ جلب الأذكار من مصدرها…</div>`;
-  try {
-    if (!adhkar) adhkar = await getJSON(ADHKAR);
-    const rows = adhkar.filter((d) => d.type === 0 || d.type === (adhkarKind === "morning" ? 1 : 2))
-                       .sort((a, b) => a.order - b.order);
-    app.innerHTML = `
-      <div class="card"><h2>أذكار ${adhkarKind === "morning" ? "الصباح" : "المساء"}</h2>
-      <button class="btn ${adhkarKind === "morning" ? "on" : "alt"}" id="am">🌅 الصباح</button>
-      <button class="btn ${adhkarKind === "evening" ? "on" : "alt"}" id="pm">🌙 المساء</button>
-      <p class="meta">النص والتخريج من قاعدة بيانات أذكار الصباح والمساء (Seen-Arabic، رخصة MIT).</p></div>
-      ${rows.map((d, i) => `
-      <div class="card">
-        <div class="dhikr-text">${esc(d.content)}</div>
-        <p><button class="btn alt counter" data-i="${i}" data-count="${d.count || 1}">العدد: ${esc(d.count_description || d.count)} — اضغط للعدّ (<span>0</span>)</button></p>
-        ${d.fadl ? `<p class="meta">الفضل: ${esc(d.fadl)}</p>` : ""}
-        ${d.source ? `<p class="meta">التخريج: ${esc(d.source)}</p>` : ""}
-      </div>`).join("")}`;
-    document.getElementById("am").onclick = () => { adhkarKind = "morning"; viewAdhkar(); };
-    document.getElementById("pm").onclick = () => { adhkarKind = "evening"; viewAdhkar(); };
-    app.querySelectorAll(".counter").forEach((b) => b.onclick = () => {
-      const span = b.querySelector("span");
-      const next = Math.min(Number(span.textContent) + 1, Number(b.dataset.count));
-      span.textContent = next;
-      if (next >= Number(b.dataset.count)) b.classList.add("on");
-    });
-  } catch (e) { showError(e.message); }
+const DUA_CATEGORIES = [
+  { id: "quranic", title: "أدعية قرآنية", desc: "آيات الدعاء من مصحف ورش" },
+  { id: "morning", title: "أذكار الصباح", desc: "مع العدّاد والتخريج" },
+  { id: "evening", title: "أذكار المساء", desc: "مع العدّاد والتخريج" },
+  { id: "after", title: "أذكار بعد الصلاة", desc: "بعد التسليم من الصلاة" },
+  { id: "daily", title: "أدعية يومية", desc: "النوم والاستيقاظ والطعام والسفر وغيرها" },
+  { id: "selected", title: "أدعية مختارة", desc: "أدعية جامعة من السنة" },
+  { id: "muwatta", title: "أدعية من الموطأ", desc: "أحاديث الدعاء في موطأ الإمام مالك" },
+];
+/* عناوين عربية لواجهة الاستعمال فقط؛ نص الدعاء والتخريج يبقيان كما هما عند المصدر. */
+const DUA_TITLES = {
+  "Supplication Before Sleeping": "دعاء قبل النوم",
+  "Supplication Upon Waking Up": "دعاء الاستيقاظ من النوم",
+  "Supplication Entering the Bathroom": "دعاء دخول الخلاء",
+  "Supplication Leaving the Bathroom": "دعاء الخروج من الخلاء",
+  "Supplication Before Eating": "دعاء قبل الطعام",
+  "Supplication If Forgetting Bismillah at the Beginning of a Meal": "دعاء من نسي التسمية أول الطعام",
+  "Supplication After Eating": "دعاء بعد الطعام",
+  "Supplication Entering the Mosque": "دعاء دخول المسجد",
+  "Supplication Leaving the Mosque": "دعاء الخروج من المسجد",
+  "Supplication Before Performing Ablution": "دعاء قبل الوضوء",
+  "Supplication After Performing Ablution": "دعاء بعد الوضوء",
+  "Supplication for Breaking the Fast": "دعاء الإفطار",
+  "Supplication Entering the House #1": "دعاء دخول المنزل",
+  "Supplication Entering the House #2": "دعاء دخول المنزل",
+  "Supplication Leaving the House": "دعاء الخروج من المنزل",
+  "Supplication for Protection from Causing or Experiencing Harm Outside the House": "دعاء الحفظ خارج المنزل",
+  "Travel Supplication": "دعاء السفر",
+  "Supplication of a Resident for Someone Who is Traveling": "دعاء المقيم للمسافر",
+  "Supplication for Piety from a Resident to Someone Who is Traveling": "وصية المقيم للمسافر بالتقوى",
+  "Supplication When Wearing New Clothes": "دعاء لبس الثوب الجديد",
+  "Supplication When Wearing Clothes": "دعاء لبس الثوب",
+  "Supplication When Mounting a Vehicle": "دعاء ركوب الدابة والمركبة",
+  "Supplication When it Rains": "دعاء نزول المطر",
+  "Supplication During Heavy Rain": "دعاء اشتداد المطر",
+  "Supplication After it Rains": "دعاء بعد نزول المطر",
+  "Supplication During Strong Wind": "دعاء هبوب الريح",
+  "The Best Supplication for Seeking Forgiveness (Sayyid al-Istighfar)": "سيد الاستغفار",
+  "Supplication for Ease in All Matters": "دعاء تيسير الأمور",
+  "Supplication When Afflicted by Calamity": "دعاء المصيبة",
+  "Supplication When in Debt": "دعاء قضاء الدين",
+  "Supplication for Protection from Laziness, Sadness, and Debt": "دعاء الحفظ من الكسل والحزن والدين",
+  "Supplication After Sneezing": "دعاء العاطس",
+  "Supplication Upon Hearing Someone Sneeze": "تشميت العاطس",
+  "Response to Someone Who Says 'Yarhamukallah' After You Sneeze": "رد العاطس على من شمّته",
+  "Supplication for Good Character": "دعاء حسن الخلق",
+  "Prayer for Protection from Satan": "دعاء الحفظ من الشيطان",
+  "Prayer After the Adhan": "الدعاء بعد الأذان",
+  "Prayer for Forgiveness for Parents": "الدعاء للوالدين بالمغفرة",
+  "Istighfar": "الاستغفار",
+  "Allah, The Giver of Peace": "اللهم أنت السلام",
+  "Allah, The Preventer and The Giver of All Things": "لا مانع لما أعطيت",
+  "Allah, The Possessor of All and The Only One Worthy of Worship": "لا إله إلا الله وحده",
+  "Tasbih": "التسبيح",
+  "Tahmid": "التحميد",
+  "Takbir": "التكبير",
+  "There is No Partner for Allah, and To Him Belongs All Things": "تمام المائة",
+  "Ayat al-Kursi": "آية الكرسي",
+  "Al-Ikhlas": "سورة الإخلاص",
+  "Al-Falaq": "سورة الفلق",
+  "An-Nas": "سورة الناس",
+  "Supplication for Beneficial Knowledge, Good Provision, and Accepted Deeds": "دعاء العلم النافع والرزق الطيب",
+  "Dua Seeking Good In This World And In The Hereafter": "دعاء خيري الدنيا والآخرة",
+  "Dua To Make Heart Firm Upon Deen #1": "دعاء ثبات القلب على الدين",
+  "Dua To Make Heart Firm Upon Deen #2": "دعاء ثبات القلب على الطاعة",
+  "Dua To Make Heart Firm Upon Deen #3": "دعاء ثبات القلب بعد الهداية",
+  "Dua To Seek Refuge Against The Loss Of Pleasure": "دعاء الحفظ من زوال النعمة",
+  "Dua To Resist Affliction": "دعاء الحفظ من البلاء",
+  "Dua To Be Released From Debt, Anxiety, Weakness, Laziness, Fear, And Pressure from Others": "دعاء الحفظ من الهم والدين والعجز",
+  "Dua When Getting Good News": "دعاء سماع الخبر السار",
+};
+/* ترجمة أسماء المراجع في التخريج للعرض العربي، مع بقاء الأرقام كما هي. */
+function arabicSource(src) {
+  if (!src) return "";
+  return String(src)
+    .replace(/^HR\.\s*/i, "رواه ")
+    .replace(/Narrated by/gi, "رواه")
+    .replace(/al-Bukhari|Bukhari|al-Bukari/gi, "البخاري")
+    .replace(/Muslim/gi, "مسلم")
+    .replace(/at-Tirmidzi|at-Tirmidhi|Tirmidhi/gi, "الترمذي")
+    .replace(/Shahih at-Tirmidzi/gi, "صحيح الترمذي")
+    .replace(/Abu Dawud|Abu Daud/gi, "أبو داود")
+    .replace(/Ibn Majah/gi, "ابن ماجه")
+    .replace(/an-Nasa'i|an-Nasai/gi, "النسائي")
+    .replace(/Ahmad/gi, "أحمد")
+    .replace(/al-Baihaqi/gi, "البيهقي")
+    .replace(/Ibn Hibban/gi, "ابن حبان")
+    .replace(/al-Hakim/gi, "الحاكم")
+    .replace(/Mustadrak 'alas Shahihain/gi, "المستدرك على الصحيحين")
+    .replace(/As-Sunan Al-Kubra Lil Baihaqi/gi, "السنن الكبرى للبيهقي")
+    .replace(/Sharh Shahih Muslim/gi, "شرح صحيح مسلم")
+    .replace(/Al-Kubro/gi, "الكبرى")
+    .replace(/authenticated by al-Albani in al-Irwa'/gi, "صححه الألباني في الإرواء")
+    .replace(/QS\. Al-Baqarah:/gi, "سورة البقرة، الآية")
+    .replace(/QS\. Ali Imran:/gi, "سورة آل عمران، الآية")
+    .replace(/QS\. Al-Mu'minun:/gi, "سورة المؤمنون، الآيتان")
+    .replace(/QS\. Ibrahim:/gi, "سورة إبراهيم، الآية")
+    .replace(/No\./gi, "رقم")
+    .replace(/\band\b/gi, "و")
+    .replace(/Vol\./gi, "المجلد")
+    .replace(/p\./gi, "صفحة")
+    .replace(/Al-Hafiz Abu Tahir said that the chain of this hadith is hasan/gi, "قال الحافظ أبو طاهر: إسناده حسن")
+    .replace(/Al-Hafiz Abu Tahir said that this hadith is sahih/gi, "قال الحافظ أبو طاهر: هذا حديث صحيح")
+    .replace(/This hadith is declared sahih by Ibn Hibban, as mentioned by Ibn Hajar in Bulugh al-Maram/gi, "صححه ابن حبان كما ذكر ابن حجر في بلوغ المرام")
+    .replace(/all compilers of Sunan books, except Nasa'i/gi, "أصحاب السنن إلا النسائي")
+    .replace(/in the Sunan/gi, "في السنن")
+    .replace(/al-Mustadrak/gi, "المستدرك")
+    .replace(/in Mustadrak/gi, "في المستدرك")
+    .replace(/in/gi, "في");
 }
+function countFromNotes(notes) {
+  const m = String(notes || "").match(/(\d+)\s*x/i);
+  return m ? Number(m[1]) : 1;
+}
+function duaCard(title, text, source, count) {
+  const n = count || 1;
+  return `<div class="card">
+    ${title ? `<p class="dua-title">${esc(title)}</p>` : ""}
+    <div class="dhikr-text">${esc(text)}</div>
+    ${n > 1 ? `<p><button class="btn alt counter" data-count="${n}">يُقرأ ${n} مرات — اضغط للعدّ (<span>0</span>)</button></p>` : ""}
+    ${source ? `<p class="meta">المصدر: ${esc(source)}</p>` : ""}
+  </div>`;
+}
+function wireCounters() {
+  app.querySelectorAll(".counter").forEach((b) => b.onclick = () => {
+    const span = b.querySelector("span");
+    const next = Math.min(Number(span.textContent) + 1, Number(b.dataset.count));
+    span.textContent = next;
+    if (next >= Number(b.dataset.count)) b.classList.add("on");
+  });
+}
+function viewDuas(focus) {
+  setTab("duas");
+  app.innerHTML = `
+    <div class="card"><h2>الأدعية والأذكار</h2>
+    <p class="meta">اختر الباب. كل دعاء يظهر بنصه كما هو عند مصدره، مع مرجعه وتخريجه.</p></div>
+    ${DUA_CATEGORIES.map((c) => `
+      <button class="cat-btn" data-cat="${c.id}"><b>${c.title}</b><span>${c.desc}</span></button>`).join("")}`;
+  app.querySelectorAll("[data-cat]").forEach((b) => b.onclick = () => viewDuaCategory(b.dataset.cat));
+  if (focus === "adhkar") viewDuaCategory("morning");
+  window.scrollTo(0, 0);
+}
+/* آيات دعاء مختارة بمرجعها المشهور بعدّ حفص، والنص يُجلب من مصحف ورش
+   ويُطابق بـnumber_in_hafs حتى لا يختلط ترقيم الروايتين. */
+const QURANIC_DUAS = [
+  [2,201],[2,250],[2,286],[3,8],[3,16],[3,38],[3,147],[7,23],[14,40],[17,80],
+  [18,10],[20,25],[21,87],[23,118],[25,74],[27,19],[28,24],[40,7],[46,15],
+  [59,10],[66,8],[71,28],
+];
+async function viewDuaCategory(cat) {
+  setTab("duas");
+  const meta = DUA_CATEGORIES.find((c) => c.id === cat);
+  app.innerHTML = `<div class="loading">جارٍ جلب «${esc(meta.title)}» من مصدرها…</div>`;
+  try {
+    let cards = "", note = "";
+    if (cat === "morning" || cat === "evening") {
+      if (!adhkar) adhkar = await getJSON(ADHKAR);
+      const rows = adhkar.filter((d) => d.type === 0 || d.type === (cat === "morning" ? 1 : 2))
+                         .sort((a, b) => a.order - b.order);
+      note = "النص والعدد والفضل والتخريج من قاعدة بيانات أذكار الصباح والمساء مفتوحة الرخصة.";
+      cards = rows.map((d) => `
+        <div class="card">
+          <div class="dhikr-text">${esc(d.content)}</div>
+          <p><button class="btn alt counter" data-count="${d.count || 1}">العدد: ${esc(d.count_description || d.count)} — اضغط للعدّ (<span>0</span>)</button></p>
+          ${d.fadl ? `<p class="meta">الفضل: ${esc(d.fadl)}</p>` : ""}
+          ${d.source ? `<p class="meta">التخريج: ${esc(d.source)}</p>` : ""}
+        </div>`).join("");
+    } else if (cat === "after" || cat === "daily" || cat === "selected") {
+      const slug = { after: "dhikr-after-salah", daily: "daily-dua", selected: "selected-dua" }[cat];
+      const rows = await getJSON(`${DUA_DHIKR}/${slug}/en.json`);
+      note = "النص العربي والتخريج من مجموعة «الأدعية والأذكار» مفتوحة الرخصة، والعناوين العربية للتنظيم فقط.";
+      cards = rows.map((d) => duaCard(
+        DUA_TITLES[d.title] || "دعاء",
+        d.arabic,
+        arabicSource(d.source),
+        countFromNotes(d.notes),
+      )).join("");
+    } else if (cat === "quranic") {
+      await loadMeta();
+      const bySurah = {};
+      for (const [s] of QURANIC_DUAS) {
+        if (!bySurah[s]) bySurah[s] = await getJSON(`${QP}/mushafs/${WARSH_MUSHAF_ID}/${s}`);
+      }
+      note = "النص من مصحف ورش عند الموسوعة القرآنية، والمرجع برقم الآية عند ورش وعند حفص معاً.";
+      cards = QURANIC_DUAS.map(([s, h]) => {
+        const ayah = (bySurah[s] || []).find((a) => (a.number_in_hafs || []).includes(h));
+        if (!ayah) return "";
+        const name = surahsMeta.find((x) => x.number === s)?.name || s;
+        return `<div class="card">
+          <p class="dua-title">سورة ${esc(name)}</p>
+          <div class="dhikr-text" style="font-family:'UthmanicWarsh','Noto Naskh Arabic',serif">${esc(ayah.text)}</div>
+          <p class="meta">المرجع: سورة ${esc(name)}، الآية ${ayah.number} عند ورش (رقمها عند حفص: ${h}).</p>
+        </div>`;
+      }).join("");
+    } else if (cat === "muwatta") {
+      if (!muwatta) muwatta = await getJSON(HADITH + ".json");
+      const rows = (muwatta.hadiths || []).filter((h) => h.text.includes("اللهم") || h.text.includes("اللَّهُمَّ"));
+      note = "أحاديث الموطأ التي فيها دعاء بـ«اللهم»، بنص الحديث كاملاً ومرجعه ودرجته كما هي عند المصدر. الموطأ فيه المرفوع والموقوف والمرسل والبلاغات، فلا يُقال إن كله صحيح.";
+      cards = rows.map((h) => `
+        <div class="card">
+          <p class="meta">الموطأ — الكتاب ${esc(h.reference?.book)}، الحديث ${esc(h.reference?.hadith)}</p>
+          <div class="hadith-text">${esc(h.text)}</div>
+          ${(h.grades || []).map((g) => `<p class="meta">${esc(arabicGrade(g))}</p>`).join("")}
+        </div>`).join("");
+    }
+    app.innerHTML = `
+      <button class="btn alt" id="back">→ كل أبواب الأدعية</button>
+      <div class="card"><h2>${esc(meta.title)}</h2><p class="meta">${esc(note)}</p></div>
+      ${cards || `<div class="card">لا يوجد محتوى في هذا الباب الآن.</div>`}`;
+    document.getElementById("back").onclick = () => viewDuas();
+    wireCounters();
+    window.scrollTo(0, 0);
+  } catch (e) { showError("تعذّر الاتصال بالمصدر"); }
+}
+async function viewAdhkar(kind) { viewDuaCategory(kind || adhkarKind); }
 
 /* ---------- المصادر ---------- */
 function viewSources() {
   app.innerHTML = `<div class="card src"><h2>المصادر والتراخيص</h2>
   <ul>
-    <li><b>نص المصحف ورش والتفسير:</b> <a href="https://quranpedia.net">Quranpedia — الموسوعة القرآنية</a> عبر واجهتها الحية (مصحف ورش id=4). الاستعمال داخل التطبيقات والبوتات مجاني عندهم، والنص يُصحَّح عندهم باستمرار فلا نجمّد نسخة منه.</li>
+    <li><b>نص المصحف ورش والتفسير:</b> <a href="https://quranpedia.net">الموسوعة القرآنية</a> عبر واجهتها الحية. الاستعمال داخل التطبيقات والبوتات مجاني عندهم، والنص يُصحَّح عندهم باستمرار فلا نجمّد نسخة منه.</li>
     <li><b>التفسير:</b> الأساسي الثعالبي الجزائري «الجواهر الحسان» (339) لكل آية، و«أحكام القرطبي» (366) طبقة ثانية للأحكام والفقه. لم يُدرج تفسير ابن عاشور لأن حقوق طبعته غير واضحة.</li>
-    <li><b>الصوت وأسماء السور:</b> <a href="https://mp3quran.net">mp3quran.net</a> — تلاوة مصرّح بأنها ورش عن نافع من طريق الأزرق، تُبث من خوادمهم مع نسبة القارئ.</li>
-    <li><b>الموطأ:</b> <a href="https://github.com/fawazahmed0/hadith-api">hadith-api</a> طبعة ara-malik العربية، مع المرجع والدرجة كما هي عندهم.</li>
-    <li><b>الأذكار:</b> <a href="https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB">Morning-And-Evening-Adhkar-DB</a> برخصة MIT، بالنص والتخريج.</li>
+    <li><b>الصوت وأسماء السور:</b> موقع المصحف الصوتي — تلاوة مصرّح بأنها ورش عن نافع من طريق الأزرق، تُبث من خوادمهم مع نسبة القارئ.</li>
+    <li><b>الموطأ:</b> قاعدة بيانات الحديث، طبعة الموطأ العربية، مع المرجع والدرجة كما هي عندهم.</li>
+    <li><b>أذكار الصباح والمساء:</b> قاعدة بيانات أذكار الصباح والمساء مفتوحة الرخصة، بالنص والعدد والفضل والتخريج.</li>
+    <li><b>أذكار بعد الصلاة والأدعية اليومية والمختارة:</b> مجموعة «الأدعية والأذكار» مفتوحة الرخصة (fitrahive/dua-dhikr)، بالنص العربي والتخريج كما هما عندها، والعناوين العربية للتنظيم فقط. لم يُضمَّن كتاب «حصن المسلم» كاملاً لعدم وضوح ترخيص إعادة نشره.</li>
+    <li><b>الأدعية القرآنية:</b> آيات مختارة تُجلب من مصحف ورش نفسه مع مرجعها عند ورش وحفص.</li>
+    <li><b>أدعية الموطأ:</b> أحاديث الدعاء من الموطأ بنصها ومرجعها ودرجتها.</li>
   </ul>
   <p class="meta">هذا التطبيق مجاني بالكامل: لا إعلانات ولا متجر ولا فتاوى. النصوص الدينية تُعرض كما هي عند مصادرها دون توليد أو تعديل، وإذا تعذّر جلبها يظهر خطأ صريح بدل أي نص بديل.</p></div>`;
 }
 
 if (window.Telegram?.WebApp) { Telegram.WebApp.ready(); Telegram.WebApp.expand(); }
-viewSurahList();
+viewHome();
 </script>
 </body>
 </html>
