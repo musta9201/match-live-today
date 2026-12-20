@@ -70,7 +70,7 @@ function algiersKeyOf(iso) {
    آخر/أول ماتش يعطي الموسم والجولة، ونجيبو الجولات اللي حواليها كاملة. */
 async function tsdbMatches(league) {
   const get = async (path) => {
-    const res = await fetch(TSDB + path);
+    const res = await fetch(TSDB + path, { signal: AbortSignal.timeout(4000) });
     if (!res.ok) throw new Error("HTTP " + res.status);
     return res.json();
   };
@@ -83,7 +83,7 @@ async function tsdbMatches(league) {
   const rounds = new Set();
   [next, past].forEach((d) => (d.events || []).forEach((ev) => {
     const r = Number(ev.intRound);
-    if (r) [r - 2, r - 1, r, r + 1].forEach((x) => { if (x > 0) rounds.add(x); });
+    if (r) [r - 1, r, r + 1].forEach((x) => { if (x > 0) rounds.add(x); });
   }));
   const byId = new Map();
   await Promise.all([...rounds].map((r) =>
@@ -104,11 +104,20 @@ async function tsdbMatches(league) {
   }).sort((a, b) => a.date.localeCompare(b.date));
 }
 
+const textCache = new Map();
 async function matchesText(offsetDays) {
+  const cacheKey = offsetDays + ":" + algiersDateKey(offsetDays);
+  const hit = textCache.get(cacheKey);
+  if (hit && Date.now() - hit.at < 45000) return hit.text;
+  const text = await buildMatchesText(offsetDays);
+  textCache.set(cacheKey, { at: Date.now(), text });
+  return text;
+}
+async function buildMatchesText(offsetDays) {
   const dateKey = algiersDateKey(offsetDays);
   const espnJobs = LEAGUES.filter((l) => l.code).map(async (league) => {
     try {
-      const res = await fetch(`${ESPN}${league.code}/scoreboard?dates=${dateKey}`);
+      const res = await fetch(`${ESPN}${league.code}/scoreboard?dates=${dateKey}`, { signal: AbortSignal.timeout(4000) });
       if (!res.ok) return null;
       const data = await res.json();
       const matches = (Array.isArray(data.events) ? data.events : []).map((ev) => {
