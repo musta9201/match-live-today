@@ -60,14 +60,28 @@ a{color:var(--emerald2)}
 .cat-btn span{color:var(--muted);font-size:calc(16px*var(--fs))}
 
 @font-face{font-family:'UthmanicWarsh';src:url('https://quranpedia.net/assets/fonts/arabic/UthmanicWarsh-v-3.0.woff2') format('woff2');font-display:swap}
-.mushaf-page{background:#f8f2e4;border:1.5px solid #d9c69a;border-radius:18px;padding:18px 16px 14px;box-shadow:inset 0 0 0 4px #f8f2e4,inset 0 0 0 5.5px #e3d3ac,0 2px 8px rgba(60,50,20,.08);touch-action:pan-y}
-.mushaf-head{display:flex;justify-content:space-between;align-items:center;color:#8a6420;font-size:calc(17px*var(--fs));border-bottom:1px solid #e3d3ac;padding-bottom:8px;margin-bottom:12px}
-.surah-banner{border:2px solid #b98a2f;border-radius:10px;background:linear-gradient(90deg,#e9dcc0,#f8f2e4 18%,#f8f2e4 82%,#e9dcc0);text-align:center;padding:8px 10px;margin:14px 0 10px;font-family:'UthmanicWarsh','Noto Naskh Arabic',serif;font-size:calc(27px*var(--fs));color:#3d2c10}
+/* زخرفة المصحف كما في صور Dark: صفحة كريمية، إطار ذهبي مزدوج قريب من الحواف
+   بمداليات في الأركان، شريط سورة بنهايات عربية، مداليات آيات بيضاوية مذهبة،
+   الجزء أعلى اليسار والسورة أعلى اليمين، وخراطيش الحزب ورقم الصفحة في الأسفل. */
+.mushaf-page{position:relative;background-color:#f8f1de;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2746%27%20height%3D%2746%27%20viewBox%3D%270%200%2046%2046%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23a87c2a%27%20stroke-width%3D%271.3%27%3E%3Ccircle%20cx%3D%2723%27%20cy%3D%2723%27%20r%3D%276%27%2F%3E%3Ccircle%20cx%3D%2723%27%20cy%3D%2723%27%20r%3D%272%27%20fill%3D%27%23a87c2a%27%2F%3E%3Cpath%20d%3D%27M23%206c4%205%204%208%200%2011-4-3-4-6%200-11Z%27%2F%3E%3Cpath%20d%3D%27M23%2040c-4-5-4-8%200-11%204%203%204%206%200%2011Z%27%2F%3E%3Cpath%20d%3D%27M6%2023c5-4%208-4%2011%200-3%204-6%204-11%200Z%27%2F%3E%3Cpath%20d%3D%27M40%2023c-5%204-8%204-11%200%203-4%206-4%2011%200Z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2746%27%20height%3D%2746%27%20viewBox%3D%270%200%2046%2046%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23a87c2a%27%20stroke-width%3D%271.3%27%3E%3Ccircle%20cx%3D%2723%27%20cy%3D%2723%27%20r%3D%276%27%2F%3E%3Ccircle%20cx%3D%2723%27%20cy%3D%2723%27%20r%3D%272%27%20fill%3D%27%23a87c2a%27%2F%3E%3Cpath%20d%3D%27M23%206c4%205%204%208%200%2011-4-3-4-6%200-11Z%27%2F%3E%3Cpath%20d%3D%27M23%2040c-4-5-4-8%200-11%204%203%204%206%200%2011Z%27%2F%3E%3Cpath%20d%3D%27M6%2023c5-4%208-4%2011%200-3%204-6%204-11%200Z%27%2F%3E%3Cpath%20d%3D%27M40%2023c-5%204-8%204-11%200%203-4%206-4%2011%200Z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2746%27%20height%3D%2746%27%20viewBox%3D%270%200%2046%2046%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23a87c2a%27%20stroke-width%3D%271.3%27%3E%3Ccircle%20cx%3D%2723%27%20cy%3D%2723%27%20r%3D%276%27%2F%3E%3Ccircle%20cx%3D%2723%27%20cy%3D%2723%27%20r%3D%272%27%20fill%3D%27%23a87c2a%27%2F%3E%3Cpath%20d%3D%27M23%206c4%205%204%208%200%2011-4-3-4-6%200-11Z%27%2F%3E%3Cpath%20d%3D%27M23%2040c-4-5-4-8%200-11%204%203%204%206%200%2011Z%27%2F%3E%3Cpath%20d%3D%27M6%2023c5-4%208-4%2011%200-3%204-6%204-11%200Z%27%2F%3E%3Cpath%20d%3D%27M40%2023c-5%204-8%204-11%200%203-4%206-4%2011%200Z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2746%27%20height%3D%2746%27%20viewBox%3D%270%200%2046%2046%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23a87c2a%27%20stroke-width%3D%271.3%27%3E%3Ccircle%20cx%3D%2723%27%20cy%3D%2723%27%20r%3D%276%27%2F%3E%3Ccircle%20cx%3D%2723%27%20cy%3D%2723%27%20r%3D%272%27%20fill%3D%27%23a87c2a%27%2F%3E%3Cpath%20d%3D%27M23%206c4%205%204%208%200%2011-4-3-4-6%200-11Z%27%2F%3E%3Cpath%20d%3D%27M23%2040c-4-5-4-8%200-11%204%203%204%206%200%2011Z%27%2F%3E%3Cpath%20d%3D%27M6%2023c5-4%208-4%2011%200-3%204-6%204-11%200Z%27%2F%3E%3Cpath%20d%3D%27M40%2023c-5%204-8%204-11%200%203-4%206-4%2011%200Z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:no-repeat;background-position:3px 3px,calc(100% - 3px) 3px,3px calc(100% - 3px),calc(100% - 3px) calc(100% - 3px);background-size:40px 40px;border:1.6px solid #a87c2a;border-radius:4px;padding:26px 24px 20px;box-shadow:inset 0 0 0 5px #f8f1de,inset 0 0 0 6.5px #c9a24d,0 2px 8px rgba(60,50,20,.08);touch-action:pan-y}
+.mushaf-head{display:flex;justify-content:space-between;align-items:center;color:#9a6b1e;font-size:calc(17px*var(--fs));margin:0 4px 14px}
+.mh-juz{display:inline-flex;align-items:center;gap:7px}
+.mh-juz svg{width:17px;height:23px;color:#b98a2f}
+.mh-surah{font-weight:600}
+.surah-banner{position:relative;overflow:hidden;border:1.6px solid #a87c2a;outline:1px solid #d9c69a;outline-offset:2.5px;border-radius:5px;background:#f8f1de;text-align:center;padding:9px 104px;margin:16px 0 12px;font-family:'UthmanicWarsh','Noto Naskh Arabic',serif;font-size:calc(28px*var(--fs));line-height:1.9;color:#1c1a15}
+.surah-banner::before,.surah-banner::after{content:"";position:absolute;top:0;bottom:0;width:96px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2796%27%20height%3D%2758%27%20viewBox%3D%270%200%2096%2058%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%200h96v58H0Z%27%20fill%3D%27%23e9dcc0%27%2F%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23a87c2a%27%20stroke-width%3D%271.5%27%3E%3Cpath%20d%3D%27M3%2029Q19%209%2037%2029Q19%2049%203%2029Z%27%2F%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2729%27%20r%3D%274%27%2F%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2729%27%20r%3D%271.4%27%20fill%3D%27%23a87c2a%27%2F%3E%3Ccircle%20cx%3D%2755%27%20cy%3D%2719%27%20r%3D%277%27%2F%3E%3Ccircle%20cx%3D%2755%27%20cy%3D%2719%27%20r%3D%272.4%27%2F%3E%3Ccircle%20cx%3D%2755%27%20cy%3D%2739%27%20r%3D%277%27%2F%3E%3Ccircle%20cx%3D%2755%27%20cy%3D%2739%27%20r%3D%272.4%27%2F%3E%3Cpath%20d%3D%27M37%2029c8-9%2012-9%2018-4M37%2029c8%209%2012%209%2018%204M62%2019c9-6%2016-4%2020%202M62%2039c9%206%2016%204%2020-2M82%2021c5%205%205%2011%200%2016%27%2F%3E%3Ccircle%20cx%3D%2772%27%20cy%3D%2729%27%20r%3D%271.6%27%20fill%3D%27%23a87c2a%27%2F%3E%3Ccircle%20cx%3D%2788%27%20cy%3D%2729%27%20r%3D%271.6%27%20fill%3D%27%23a87c2a%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-size:100% 100%;background-repeat:no-repeat}
+.surah-banner::before{left:0}
+.surah-banner::after{right:0;transform:scaleX(-1)}
+.mushaf-page .bismillah{color:#1c1a15}
 .mushaf-text{font-family:'UthmanicWarsh','Noto Naskh Arabic',serif;font-size:calc(30px*var(--fs));line-height:2.25;text-align:justify;color:#1c1a15}
 .mushaf-text .ayah{font-family:inherit;font-size:inherit;line-height:inherit;padding:0 2px}
-.ayah-mark{display:inline-flex;align-items:center;justify-content:center;min-width:1.55em;height:1.55em;padding:0 .18em;margin:0 .12em;border:1.6px solid #b98a2f;outline:1px solid #e3d3ac;outline-offset:2px;border-radius:50%;color:#8a6420;font-family:'Noto Naskh Arabic',serif;font-size:.52em;font-weight:700;vertical-align:middle;background:#fdfaf2}
-.mushaf-foot{text-align:center;margin-top:14px}
-.page-num{display:inline-block;border:1.6px solid #b98a2f;outline:1px solid #e3d3ac;outline-offset:2px;border-radius:12px;padding:2px 20px;color:#8a6420;font-size:calc(18px*var(--fs));background:#fdfaf2}
+.ayah-mark{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:1.5em;height:1.85em;padding:0 .16em;margin:0 .14em;border:1.5px solid #a87c2a;border-radius:50%;box-shadow:inset 0 0 0 2.5px #fdfaf2,inset 0 0 0 3.5px #d9c69a;color:#8a6420;font-family:'Noto Naskh Arabic',serif;font-size:.52em;font-weight:700;vertical-align:middle;background:#fdfaf2}
+.ayah-mark::before,.ayah-mark::after{content:"";position:absolute;left:50%;width:4px;height:4px;margin-left:-2px;border:1.2px solid #a87c2a;border-radius:50%;background:#f8f1de}
+.ayah-mark::before{top:-6px}
+.ayah-mark::after{bottom:-6px}
+.mushaf-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.mushaf-foot.odd{flex-direction:row-reverse}
+.page-num,.hizb-cartouche{position:relative;display:inline-block;border:1.5px solid #a87c2a;outline:1px solid #d9c69a;outline-offset:2.5px;border-radius:14px;padding:2px 24px;color:#8a6420;font-size:calc(18px*var(--fs));background:radial-gradient(circle at 9px 50%,#a87c2a 1.8px,transparent 2.4px),radial-gradient(circle at calc(100% - 9px) 50%,#a87c2a 1.8px,transparent 2.4px),#f3ead2}
 .page-nav{display:flex;gap:10px;margin:14px 0}
 .page-nav button{flex:1;min-height:64px;font-size:calc(21px*var(--fs))}
 .audio-row{display:flex;align-items:center;gap:10px}
@@ -78,9 +92,10 @@ a{color:var(--emerald2)}
 body.reader{padding-bottom:0}
 body.reader header,body.reader nav{display:none}
 body.reader main{max-width:none;padding:8px}
-body.reader .mushaf-page{min-height:calc(100dvh - 150px);border-radius:10px;padding:20px 14px 16px}
+body.reader .mushaf-page{min-height:calc(100dvh - 150px);padding:26px 20px 20px}
 .reader-bar{display:flex;gap:8px;margin:0 0 8px}
 .reader-bar button{flex:1;margin:0}
+@media (max-width:480px){.surah-banner{padding-inline:70px}.surah-banner::before,.surah-banner::after{width:64px}}
 @media (max-width:380px){.home-grid{grid-template-columns:1fr 1fr;gap:10px}.home-card{min-height:164px;padding:18px 8px 14px}}
 </style>
 </head>
@@ -297,9 +312,9 @@ async function viewPage(page) {
       <div class="reader-bar"><button class="btn alt" id="back">→ فهرس السور</button>
       <button class="btn ${mark === page ? "on" : "alt"}" id="bookmark">${mark === page ? "علامتك في هذه الصفحة" : "ضع علامة هنا"}</button></div>
       <div class="mushaf-page" id="pageBox">
-        <div class="mushaf-head"><span>الجزء ${arNum(juz)}</span><span>${names.map(esc).join(" · ")}</span><span>الحزب ${arNum(hizb)}</span></div>
+        <div class="mushaf-head"><span class="mh-surah">${names.map(esc).join(" · ")}</span><span class="mh-juz"><svg viewBox='0 0 17 23' fill='none' stroke='currentColor' stroke-width='1.5' aria-hidden='true'><path d='M2 1.5h13V22l-6.5-4.5L2 22Z' fill='#e9dcc0'/></svg>الجزء ${arNum(juz)}</span></div>
         ${body}
-        <div class="mushaf-foot"><span class="page-num">${arNum(page)}</span></div>
+        <div class="mushaf-foot ${page % 2 ? "odd" : ""}"><span class="hizb-cartouche">الحزب ${arNum(hizb)}</span><span class="page-num">${arNum(page)}</span></div>
       </div>
       <div class="page-nav">
         <button class="btn alt" id="prevPage" ${page <= 1 ? "disabled" : ""}>السابق</button>
