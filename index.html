@@ -3,13 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>القرآن الكريم</title>
+<title>القرآن الكريم — رواية ورش</title>
+<meta name="description" content="القرآن الكريم برواية ورش عن نافع، صفحة بصفحة، مع التفسير المالكي والموطأ والأدعية والأذكار والتلاوة الصوتية.">
+<meta name="theme-color" content="#f8f1de">
+<meta name="color-scheme" content="only light">
+<meta property="og:title" content="القرآن الكريم — رواية ورش">
+<meta property="og:description" content="مصحف ورش صفحة بصفحة، تفسير مالكي، موطأ الإمام مالك، أدعية وأذكار، وتلاوة صوتية.">
+<meta property="og:image" content="icon.jpg">
+<link rel="icon" href="icon.jpg">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preload" as="font" type="font/ttf" crossorigin href="https://fonts.gstatic.com/s/harmattan/v24/gokpH6L2DkFvVvRp9Xprv2mHmA.ttf">
 <link href="https://fonts.googleapis.com/css2?family=Harmattan:wght@500;600;700&family=Scheherazade+New:wght@700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--fs:1;--emerald:#0d4d2e;--emerald2:#14532d;--gold:#c9a227;--gold2:#a87c2a;--cream:#f8f1de;--paper:#fbf6ea;--ink:#22201b;--muted:#6b5d43}
+:root{color-scheme:only light;--fs:1;--emerald:#0d4d2e;--emerald2:#14532d;--gold:#c9a227;--gold2:#a87c2a;--cream:#f8f1de;--paper:#fbf6ea;--ink:#22201b;--muted:#6b5d43}
 *{box-sizing:border-box}html,body{margin:0;padding:0}
 body{font-family:'Noto Naskh Arabic',serif;background:#f3ead2;color:var(--ink);font-size:calc(18px*var(--fs));line-height:1.85;padding-bottom:78px}
 header{background-color:var(--cream);color:var(--ink);border-bottom:1.6px solid var(--gold2);box-shadow:0 3px 0 -1px #d9c69a;padding:14px 16px 10px;text-align:center;position:sticky;top:0;z-index:5}
@@ -145,6 +152,7 @@ button.dl{font:inherit;cursor:pointer}
 </nav>
 <script>
 "use strict";
+try{Telegram.WebApp.setHeaderColor("#f8f1de");Telegram.WebApp.setBackgroundColor("#f8f1de");}catch(e){}
 /* القرآن الكريم — تطبيق مصغّر مجاني، بلا إعلانات وبلا متجر.
    كل النصوص الدينية تُجلب حرفياً من مصادرها وقت العرض، ولا تُولّد ولا تُعدّل هنا. */
 const QP = "https://api.quranpedia.net/v1";           // مصحف ورش id=4 + كتب التفسير
