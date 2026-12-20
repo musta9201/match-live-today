@@ -9,6 +9,12 @@ const HADITH = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ar
 const ADHKAR = "https://cdn.jsdelivr.net/gh/Seen-Arabic/Morning-And-Evening-Adhkar-DB@39d422fb3e3a6608b47a8f4e1040543220bfd215/ar.json";
 const DUA_DHIKR = "https://cdn.jsdelivr.net/gh/fitrahive/dua-dhikr@main/data/dua-dhikr"; // رخصة MIT
 const WARSH_MUSHAF_ID = 4;
+/* رقم النسخة في رابط التطبيق حتى لا يعرض تيليغرام نسخة قديمة محفوظة في الهاتف */
+const APP_VERSION = "20261220-ornament";
+function appUrl(env) {
+  const u = String(env.APP_URL || "");
+  return u + (u.includes("?") ? "&" : "?") + "v=" + APP_VERSION;
+}
 /* التفسير المعتمد: الثعالبي الجزائري «الجواهر الحسان» أساسي لكل آية،
    والقرطبي طبقة ثانية للأحكام والفقه بزر «أحكام القرطبي». */
 const TAFSIR_SOURCES = [
@@ -60,7 +66,7 @@ async function send(env, chatId, text, keyboard) {
 function mainKeyboard(env) {
   return {
     inline_keyboard: [
-      [{ text: "افتح القرآن الكريم", web_app: { url: env.APP_URL } }],
+      [{ text: "افتح القرآن الكريم", web_app: { url: appUrl(env) } }],
       [
         { text: "القرآن الكريم", callback_data: "quran" },
         { text: "التفسير", callback_data: "tafsir" },
@@ -105,7 +111,7 @@ async function sendTafsir(env, chatId, bookId) {
   const keyboard = {
     inline_keyboard: [
       ...TAFSIR_SOURCES.map((s) => [{ text: (s.id === src.id ? "✓ " : "") + s.label, callback_data: "tafsir:" + s.id }]),
-      [{ text: "افتح التطبيق لاختيار أي آية", web_app: { url: env.APP_URL } }],
+      [{ text: "افتح التطبيق لاختيار أي آية", web_app: { url: appUrl(env) } }],
     ],
   };
   let out = `${src.id === 366 ? "أحكام القرطبي — الجامع لأحكام القرآن" : "تفسير الثعالبي الجزائري — الجواهر الحسان"}\nمثال: تفسير أول الفاتحة (الآية 1 عند ورش، رقمها عند حفص ${hafsNumbers.join("، ")}):\n`;
@@ -145,7 +151,7 @@ function duasKeyboard(env) {
   for (let i = 0; i < DUA_CATEGORIES.length; i += 2) {
     rows.push(DUA_CATEGORIES.slice(i, i + 2).map((c) => ({ text: c.label, callback_data: "dua:" + c.id })));
   }
-  rows.push([{ text: "افتح التطبيق للأدعية كاملة مع العدّاد", web_app: { url: env.APP_URL } }]);
+  rows.push([{ text: "افتح التطبيق للأدعية كاملة مع العدّاد", web_app: { url: appUrl(env) } }]);
   return { inline_keyboard: rows };
 }
 async function sendDuasMenu(env, chatId) {
