@@ -1,0 +1,12 @@
+name = "match-live-today-bot"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+APP_URL = "https://musta9201.github.io/match-live-today/"
+STORE_URL = "https://musta9201.github.io/atheer-store/"
+
+# الأسرار تتحط في Cloudflare برك، ماشي هنا وماشي في الشات:
+#   wrangler secret put BOT_TOKEN
+#   wrangler secret put WEBHOOK_SECRET
