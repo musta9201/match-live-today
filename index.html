@@ -6,6 +6,7 @@
 <title>القرآن الكريم</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preload" as="font" type="font/ttf" crossorigin href="https://fonts.quran.ws/assets/fonts/uthmanic-warsh-v21.ttf">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--fs:1;--emerald:#0d4d2e;--emerald2:#14532d;--gold:#c9a227;--cream:#faf7f0;--ink:#22201b;--muted:#5f5747}
@@ -24,8 +25,8 @@ input[type=search],select{width:100%;min-height:56px;padding:12px 14px;border:1.
 .surah b{font-size:calc(21px*var(--fs));color:var(--emerald2)}
 .surah span{color:var(--muted);font-size:calc(15px*var(--fs))}
 .num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1.5px solid var(--gold);border-radius:50%;color:var(--emerald2);font-weight:700;margin-inline-end:10px}
-.bismillah{font-family:'UthmanicWarsh','Noto Naskh Arabic',serif;text-align:center;font-size:calc(28px*var(--fs));line-height:2;margin:10px 0 16px;color:var(--emerald2)}
-.ayah{font-family:'UthmanicWarsh','Noto Naskh Arabic',serif;font-size:calc(29px*var(--fs));line-height:2.15;text-align:justify;cursor:pointer;border-radius:10px;padding:2px 6px}
+.bismillah{font-family:'UthmanicWarsh','Amiri','Noto Naskh Arabic',serif;text-align:center;font-size:calc(32px*var(--fs));line-height:2.3;margin:12px 0 18px;color:#14120e}
+.ayah{font-family:'UthmanicWarsh','Amiri','Noto Naskh Arabic',serif;font-size:calc(31px*var(--fs));line-height:2.35;text-align:justify;cursor:pointer;border-radius:10px;padding:2px 6px}
 .ayah:hover{background:#f3ecd9}
 .ayah .mark{color:#9a7b12;font-size:calc(21px*var(--fs));white-space:nowrap}
 h2{font-family:'Noto Naskh Arabic',serif;color:var(--emerald2);margin:6px 0 10px;font-size:calc(25px*var(--fs));line-height:1.6}
@@ -44,22 +45,33 @@ nav button{flex:1;background:none;border:0;font:inherit;font-size:calc(16px*var(
 nav button.on{color:var(--emerald2);font-weight:700;border-top:4px solid var(--gold)}
 a{color:var(--emerald2)}
 .src li{margin:0 0 12px;line-height:2}
-.hero{background-color:var(--emerald);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='.20' stroke-width='1.4'%3E%3Cpath d='M48 6 L58 38 L90 48 L58 58 L48 90 L38 58 L6 48 L38 38 Z'/%3E%3Ccircle cx='48' cy='48' r='13'/%3E%3Cpath d='M0 48 H24 M72 48 H96 M48 0 V24 M48 72 V96'/%3E%3C/g%3E%3C/svg%3E");border:2px solid var(--gold);border-radius:120px 120px 22px 22px;color:#fffdf8;text-align:center;padding:38px 20px 28px;margin:4px 0 18px}
+.hero{position:relative;background-color:var(--emerald);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='.22' stroke-width='1.2'%3E%3Cpath d='M36 4 L44 28 L68 36 L44 44 L36 68 L28 44 L4 36 L28 28 Z'/%3E%3Crect x='17' y='17' width='38' height='38'/%3E%3Crect x='17' y='17' width='38' height='38' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3Ccircle cx='0' cy='0' r='9'/%3E%3Ccircle cx='72' cy='0' r='9'/%3E%3Ccircle cx='0' cy='72' r='9'/%3E%3Ccircle cx='72' cy='72' r='9'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg fill='%23c9a227' fill-opacity='.16'%3E%3Ccircle cx='18' cy='18' r='1.8'/%3E%3Ccircle cx='0' cy='0' r='1.8'/%3E%3Ccircle cx='36' cy='0' r='1.8'/%3E%3Ccircle cx='0' cy='36' r='1.8'/%3E%3Ccircle cx='36' cy='36' r='1.8'/%3E%3C/g%3E%3C/svg%3E");border:2px solid var(--gold);box-shadow:inset 0 0 0 5px var(--emerald),inset 0 0 0 6.5px rgba(201,162,39,.75),0 3px 10px rgba(13,77,46,.18);border-radius:130px 130px 22px 22px;color:#fffdf8;text-align:center;padding:42px 22px 30px;margin:4px 0 18px}
+.hero::before,.hero::after{content:"";position:absolute;bottom:12px;width:34px;height:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cg fill='none' stroke='%23c9a227' stroke-width='1.3'%3E%3Cpath d='M17 2 L21 13 L32 17 L21 21 L17 32 L13 21 L2 17 L13 13 Z'/%3E%3Ccircle cx='17' cy='17' r='3.4'/%3E%3C/g%3E%3C/svg%3E");opacity:.9}
+.hero::before{right:14px}.hero::after{left:14px}
 .hero .arch-icon{width:92px;height:92px;margin:0 auto 8px;color:var(--gold)}
 .hero .salam{color:#fffdf8;font-size:calc(30px*var(--fs));font-weight:700;line-height:1.7;margin:0 0 10px}
 .hero h2{color:#fffdf8;font-size:calc(34px*var(--fs));margin:0}
 .hero p{color:#e7ddc8;margin:6px 0 0;font-size:calc(18px*var(--fs))}
 .home-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.home-card{background:#fffdf8;border:1.5px solid #e7ddc8;border-top:4px solid var(--gold);border-radius:18px;padding:22px 14px 18px;text-align:center;font:inherit;cursor:pointer;color:var(--ink);min-height:178px;box-shadow:0 2px 6px rgba(60,50,20,.07)}
+.home-card{background:linear-gradient(180deg,#fffdf8,#fbf6ea);border:1.5px solid #d9c69a;border-top:4px solid var(--gold);border-radius:20px;padding:24px 14px 18px;box-shadow:inset 0 0 0 4px #fffdf8,inset 0 0 0 5px #eadfc4,0 2px 6px rgba(60,50,20,.07);text-align:center;font:inherit;cursor:pointer;color:var(--ink);min-height:196px}
 .home-card:active{background:#f3ecd9}
-.home-card svg{width:64px;height:64px;color:var(--emerald2);margin-bottom:8px}
+.home-card>svg{width:64px;height:64px;color:var(--emerald2);margin-bottom:8px}
 .home-card b{display:block;font-size:calc(23px*var(--fs));line-height:1.5;color:var(--emerald2)}
 .home-card span{display:block;color:var(--muted);font-size:calc(16px*var(--fs));line-height:1.8;margin-top:4px}
+/* أيقونات على شكل إسلامي: مدالية زمردية بحلقة ذهبية مزدوجة ونجمة ثمانية خلف الرسم */
+.icon-medallion{position:relative;display:flex;align-items:center;justify-content:center;width:98px;height:98px;margin:0 auto 12px;border-radius:50%;background:radial-gradient(circle at 50% 38%,#17603a,var(--emerald) 72%);border:2px solid var(--gold);box-shadow:inset 0 0 0 4px var(--emerald),inset 0 0 0 5.5px rgba(201,162,39,.85),0 3px 8px rgba(13,77,46,.22)}
+.icon-medallion::before{content:"";position:absolute;inset:7px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='.5' stroke-width='1.2'%3E%3Cpath d='M42 3 L51 33 L81 42 L51 51 L42 81 L33 51 L3 42 L33 33 Z'/%3E%3Crect x='20' y='20' width='44' height='44'/%3E%3Crect x='20' y='20' width='44' height='44' transform='rotate(45 42 42)'/%3E%3C/g%3E%3C/svg%3E");background-size:contain;background-repeat:no-repeat;background-position:center}
+.icon-medallion svg{position:relative;width:46px;height:46px;color:#f3d98b;margin:0}
+.home-card .icon-medallion{display:flex;margin:0 auto 12px}
+.hero .icon-medallion{width:116px;height:116px;margin-bottom:10px}
+.hero .icon-medallion svg{width:56px;height:56px}
 .cat-btn{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:70px;text-align:right;background:#fffdf8;border:1.5px solid #e7ddc8;border-radius:16px;padding:16px 18px;margin:0 0 12px;font:inherit;cursor:pointer;color:var(--ink)}
 .cat-btn b{font-size:calc(22px*var(--fs));color:var(--emerald2)}
 .cat-btn span{color:var(--muted);font-size:calc(16px*var(--fs))}
 
-@font-face{font-family:'UthmanicWarsh';src:url('https://quranpedia.net/assets/fonts/arabic/UthmanicWarsh-v-3.0.woff2') format('woff2');font-display:swap}
+/* خط ورش العثماني (مجمع الملك فهد): المصدر الأول يسمح بالتحميل عبر المواقع (CORS)،
+   ومصدر الموسوعة القرآنية احتياطي — ملفه بلا ترويسة CORS فيمنعه المتصفح وحده. */
+@font-face{font-family:'UthmanicWarsh';src:url('https://fonts.quran.ws/assets/fonts/uthmanic-warsh-v21.ttf') format('truetype'),url('https://quranpedia.net/assets/fonts/arabic/UthmanicWarsh-v-3.0.woff2') format('woff2');font-display:swap}
 /* زخرفة المصحف كما في صور Dark: صفحة كريمية، إطار ذهبي مزدوج قريب من الحواف
    بمداليات في الأركان، شريط سورة بنهايات عربية، مداليات آيات بيضاوية مذهبة،
    الجزء أعلى اليسار والسورة أعلى اليمين، وخراطيش الحزب ورقم الصفحة في الأسفل. */
@@ -68,17 +80,17 @@ a{color:var(--emerald2)}
 .mh-juz{display:inline-flex;align-items:center;gap:7px}
 .mh-juz svg{width:17px;height:23px;color:#b98a2f}
 .mh-surah{font-weight:600}
-.surah-banner{position:relative;overflow:hidden;border:1.6px solid #a87c2a;outline:1px solid #d9c69a;outline-offset:2.5px;border-radius:5px;background:#f8f1de;text-align:center;padding:9px 104px;margin:16px 0 12px;font-family:'UthmanicWarsh','Noto Naskh Arabic',serif;font-size:calc(28px*var(--fs));line-height:1.9;color:#1c1a15}
+.surah-banner{position:relative;overflow:hidden;border:1.6px solid #a87c2a;outline:1px solid #d9c69a;outline-offset:2.5px;border-radius:5px;background:#f8f1de;text-align:center;padding:9px 104px;margin:16px 0 12px;font-family:'UthmanicWarsh','Noto Naskh Arabic',serif;font-size:calc(30px*var(--fs));line-height:2;color:#14120e}
 .surah-banner::before,.surah-banner::after{content:"";position:absolute;top:0;bottom:0;width:96px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2796%27%20height%3D%2758%27%20viewBox%3D%270%200%2096%2058%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%200h96v58H0Z%27%20fill%3D%27%23e9dcc0%27%2F%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23a87c2a%27%20stroke-width%3D%271.5%27%3E%3Cpath%20d%3D%27M3%2029Q19%209%2037%2029Q19%2049%203%2029Z%27%2F%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2729%27%20r%3D%274%27%2F%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2729%27%20r%3D%271.4%27%20fill%3D%27%23a87c2a%27%2F%3E%3Ccircle%20cx%3D%2755%27%20cy%3D%2719%27%20r%3D%277%27%2F%3E%3Ccircle%20cx%3D%2755%27%20cy%3D%2719%27%20r%3D%272.4%27%2F%3E%3Ccircle%20cx%3D%2755%27%20cy%3D%2739%27%20r%3D%277%27%2F%3E%3Ccircle%20cx%3D%2755%27%20cy%3D%2739%27%20r%3D%272.4%27%2F%3E%3Cpath%20d%3D%27M37%2029c8-9%2012-9%2018-4M37%2029c8%209%2012%209%2018%204M62%2019c9-6%2016-4%2020%202M62%2039c9%206%2016%204%2020-2M82%2021c5%205%205%2011%200%2016%27%2F%3E%3Ccircle%20cx%3D%2772%27%20cy%3D%2729%27%20r%3D%271.6%27%20fill%3D%27%23a87c2a%27%2F%3E%3Ccircle%20cx%3D%2788%27%20cy%3D%2729%27%20r%3D%271.6%27%20fill%3D%27%23a87c2a%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-size:100% 100%;background-repeat:no-repeat}
 .surah-banner::before{left:0}
 .surah-banner::after{right:0;transform:scaleX(-1)}
 .mushaf-page .bismillah{color:#1c1a15}
-.mushaf-text{font-family:'UthmanicWarsh','Noto Naskh Arabic',serif;font-size:calc(30px*var(--fs));line-height:2.25;text-align:justify;color:#1c1a15}
+.mushaf-text{font-family:'UthmanicWarsh','Amiri','Noto Naskh Arabic',serif;font-size:calc(32px*var(--fs));line-height:2.4;text-align:justify;text-align-last:center;word-spacing:.06em;color:#14120e}
 .mushaf-text .ayah{font-family:inherit;font-size:inherit;line-height:inherit;padding:0 2px}
-.ayah-mark{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:1.5em;height:1.85em;padding:0 .16em;margin:0 .14em;border:1.5px solid #a87c2a;border-radius:50%;box-shadow:inset 0 0 0 2.5px #fdfaf2,inset 0 0 0 3.5px #d9c69a;color:#8a6420;font-family:'Noto Naskh Arabic',serif;font-size:.52em;font-weight:700;vertical-align:middle;background:#fdfaf2}
-.ayah-mark::before,.ayah-mark::after{content:"";position:absolute;left:50%;width:4px;height:4px;margin-left:-2px;border:1.2px solid #a87c2a;border-radius:50%;background:#f8f1de}
-.ayah-mark::before{top:-6px}
-.ayah-mark::after{bottom:-6px}
+.ayah-mark{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:1.55em;height:1.95em;padding:0 .18em;margin:0 .16em;border:1.5px solid #a87c2a;border-radius:50%;box-shadow:inset 0 0 0 2.5px #f8f1de,inset 0 0 0 3.5px #c9a24d;color:#8a5a14;font-family:'Noto Naskh Arabic',serif;font-size:.5em;font-weight:700;vertical-align:middle;background:radial-gradient(circle at 50% 42%,#fdfaf2,#f3ead2)}
+.ayah-mark::before,.ayah-mark::after{content:"";position:absolute;left:50%;width:7px;height:7px;margin-left:-3.5px;border:1.2px solid #a87c2a;border-radius:50% 50% 50% 0;background:#f3ead2;transform:rotate(45deg)}
+.ayah-mark::before{top:-8px}
+.ayah-mark::after{bottom:-8px;transform:rotate(225deg)}
 .mushaf-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
 .mushaf-foot.odd{flex-direction:row-reverse}
 .page-num,.hizb-cartouche{position:relative;display:inline-block;border:1.5px solid #a87c2a;outline:1px solid #d9c69a;outline-offset:2.5px;border-radius:14px;padding:2px 24px;color:#8a6420;font-size:calc(18px*var(--fs));background:radial-gradient(circle at 9px 50%,#a87c2a 1.8px,transparent 2.4px),radial-gradient(circle at calc(100% - 9px) 50%,#a87c2a 1.8px,transparent 2.4px),#f3ead2}
@@ -216,13 +228,13 @@ function viewHome() {
   app.innerHTML = `
     <section class="hero">
       <p class="salam">السلام عليكم ورحمة الله وبركاته</p>
-      <div class="arch-icon">${ICONS.mushaf}</div>
+      <div class="icon-medallion">${ICONS.mushaf}</div>
       <h2>القرآن الكريم</h2>
       <p>رواية ورش عن نافع · تفسير مالكي · أدعية وأذكار</p>
     </section>
     <div class="home-grid">
       ${cards.map(([tab, title, desc]) => `
-        <button class="home-card" data-go="${tab}">${ICONS[tab]}<b>${title}</b><span>${desc}</span></button>`).join("")}
+        <button class="home-card" data-go="${tab}"><span class="icon-medallion">${ICONS[tab]}</span><b>${title}</b><span>${desc}</span></button>`).join("")}
     </div>`;
   app.querySelectorAll("[data-go]").forEach((b) => b.onclick = () => {
     const tab = b.dataset.go;
