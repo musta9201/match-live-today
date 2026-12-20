@@ -193,7 +193,7 @@ function kickoffTime(iso){
 async function fetchLeague(league, dateKey){
   const ck = league.code + "|" + dateKey;
   if (cache.has(ck)) return cache.get(ck);
-  const res = await fetch(ESPN + league.code + "/scoreboard?dates=" + dateKey);
+  const res = await fetch(ESPN + league.code + "/scoreboard?dates=" + dateKey, { signal: AbortSignal.timeout(5000) });
   if (!res.ok) throw new Error("HTTP " + res.status);
   const data = await res.json();
   const events = Array.isArray(data.events) ? data.events : [];
@@ -205,7 +205,7 @@ async function fetchLeague(league, dateKey){
    آخر ماتش + أول ماتش جاي يعطيونا الموسم والجولة الحالية، ونجيبو الجولات
    اللي حواليها كاملة (الجزائر 8 مباريات في الجولة، قطر 6) ونفلترو بالتاريخ. */
 async function tsdbJson(path){
-  const res = await fetch(TSDB + path);
+  const res = await fetch(TSDB + path, { signal: AbortSignal.timeout(5000) });
   if (!res.ok) throw new Error("HTTP " + res.status);
   return res.json();
 }
@@ -237,7 +237,7 @@ async function fetchTsdbLeague(league){
   const rounds = new Set();
   [next, past].forEach(d => (d.events || []).forEach(ev => {
     const r = Number(ev.intRound);
-    if (r) [r - 2, r - 1, r, r + 1].forEach(x => { if (x > 0) rounds.add(x); });
+    if (r) [r - 1, r, r + 1].forEach(x => { if (x > 0) rounds.add(x); });
   }));
   const byId = new Map();
   await Promise.all([...rounds].map(r =>
