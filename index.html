@@ -109,7 +109,7 @@
     <!-- مساحة إعلانية: تُفعَّل بعد قبول AdSense ودومين خاص، بفئات محترمة فقط -->
     <div class="ad" id="adSlot">مساحة إعلانية</div>
 
-    <p class="note">التوقيت بتوقيت الجزائر. القناة الناقلة تظهر كي يوفرها مصدر البيانات.<br>بيانات الدوري الجزائري والقطري من TheSportsDB. النقاط وترتيب التوقعات يتربطو بالبوت كي يولي خدام.</p>
+    <p class="note">التوقيت بتوقيت الجزائر. القناة الناقلة هي صاحب حقوق البث في منطقتنا، ورقم القناة يقدر يتبدل من ماتش لماتش.<br>الملخص يظهر كي يوفره المصدر الرسمي. التذكير يوصلك في تيليغرام كي تفتح الصفحة من البوت.</p>
   </main>
 
   <main id="view-predictions" class="hidden">
@@ -145,17 +145,20 @@ if (window.Telegram && Telegram.WebApp) { Telegram.WebApp.ready(); Telegram.WebA
    (تحققنا من قائمة بطولات ESPN كاملة في 2026-12-20)، فمصدرهم TheSportsDB
    بالمفتاح المجاني العام 123 (تحققنا منو حياً في نفس النهار، CORS مفتوح). */
 const LEAGUES = [
-  { key:"eng",  name:"الدوري الإنجليزي",    code:"eng.1" },
-  { key:"esp",  name:"الدوري الإسباني",     code:"esp.1" },
-  { key:"ita",  name:"الدوري الإيطالي",     code:"ita.1" },
-  { key:"ger",  name:"الدوري الألماني",     code:"ger.1" },
-  { key:"fra",  name:"الدوري الفرنسي",      code:"fra.1" },
-  { key:"afcon",name:"كأس إفريقيا",         code:"caf.nations" },
-  { key:"caf",  name:"دوري أبطال إفريقيا",  code:"caf.champions" },
-  { key:"ksa",  name:"الدوري السعودي",      code:"ksa.1" },
-  { key:"qat",  name:"الدوري القطري",       code:null, tsdb:4663 },
-  { key:"alg",  name:"الدوري الجزائري",     code:null, tsdb:4753 }
+  { key:"eng",  name:"الدوري الإنجليزي",    code:"eng.1", channel:"beIN Sports" },
+  { key:"esp",  name:"الدوري الإسباني",     code:"esp.1", channel:"beIN Sports" },
+  { key:"ita",  name:"الدوري الإيطالي",     code:"ita.1", channel:"STARZPLAY" },
+  { key:"ger",  name:"الدوري الألماني",     code:"ger.1", channel:"MBC / Shahid" },
+  { key:"fra",  name:"الدوري الفرنسي",      code:"fra.1", channel:"beIN Sports" },
+  { key:"afcon",name:"كأس إفريقيا",         code:"caf.nations", channel:"beIN Sports" },
+  { key:"caf",  name:"دوري أبطال إفريقيا",  code:"caf.champions", channel:"beIN Sports" },
+  { key:"ksa",  name:"الدوري السعودي",      code:"ksa.1", channel:"ثمانية" },
+  { key:"qat",  name:"الدوري القطري",       code:null, tsdb:4663, channel:"الكأس / beIN Sports" },
+  { key:"alg",  name:"الدوري الجزائري",     code:null, tsdb:4753, channel:"التلفزيون الجزائري" }
 ];
+/* القناة الناقلة = صاحب حقوق البث في منطقتنا لكل بطولة (تحقق ديسمبر 2026).
+   ESPN يعطي قنوات أمريكية برك، ما نعرضوهاش. رقم القناة ما نخترعوهش. */
+const WORKER_URL = "https://match-live-today-bot.bouguerramustapha213.workers.dev";
 const ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/";
 const TSDB = "https://www.thesportsdb.com/api/v1/json/123/";
 const TZ = "Africa/Algiers";
@@ -220,7 +223,8 @@ function parseTsdbMatch(ev, league){
     state, detail: status, clock: state === "in" ? status : "",
     home: { name: ev.strHomeTeam || "—", abbr: abbr(ev.strHomeTeam), logo: ev.strHomeTeamBadge || "", score: ev.intHomeScore ?? "" },
     away: { name: ev.strAwayTeam || "—", abbr: abbr(ev.strAwayTeam), logo: ev.strAwayTeamBadge || "", score: ev.intAwayScore ?? "" },
-    channel: "", venue: ev.strVenue || "",
+    channel: league.channel, venue: ev.strVenue || "",
+    highlights: /^https?:\/\//.test(ev.strVideo || "") ? ev.strVideo : "",
     postponed: status === "PST"
   };
 }
@@ -260,8 +264,7 @@ function parseMatch(ev, league){
   const home = cs.find(c => c.homeAway === "home") || cs[0] || {};
   const away = cs.find(c => c.homeAway === "away") || cs[1] || {};
   const st = (ev.status && ev.status.type) || {};
-  const broadcasts = [];
-  (comp.broadcasts || []).forEach(b => (b.names || []).forEach(n => { if (!broadcasts.includes(n)) broadcasts.push(n); }));
+  const hl = (ev.links || []).find(l => (l.rel || []).includes("highlights"));
   const team = (c) => ({
     name: (c.team && (c.team.shortDisplayName || c.team.displayName)) || "—",
     abbr: (c.team && c.team.abbreviation) || "",
@@ -273,7 +276,8 @@ function parseMatch(ev, league){
     date: ev.date, state: st.state || "pre", detail: st.shortDetail || "",
     clock: (ev.status && ev.status.displayClock) || "",
     home: team(home), away: team(away),
-    channel: broadcasts.slice(0,2).join(" • ")
+    channel: league.channel,
+    highlights: hl ? hl.href : ""
   };
 }
 
@@ -356,11 +360,15 @@ function matchHtml(m){
     '<div class="when">' + when + "</div>" +
     "<div>" + teamRow(m.home, live || done) + teamRow(m.away, live || done) + pickBtns + "</div>" +
     '<div class="side">' +
-      (m.channel ? '<div class="channel">📺 ' + esc(m.channel) + "</div>" : "") +
+      '<div class="channel">📺 ' + esc(m.channel) + "</div>" +
       (m.venue ? '<div class="channel">📍 ' + esc(m.venue) + "</div>" : "") +
       (m.state === "pre"
         ? '<button class="remind' + (reminders[m.id] ? " on" : "") + '" data-remind="' + esc(m.id) + '">' +
           (reminders[m.id] ? "✓ يذكّرك" : "ذكّرني") + "</button>"
+        : "") +
+      (done && m.highlights
+        ? '<a class="remind" style="text-decoration:none;display:inline-block" href="' + esc(m.highlights) +
+          '" target="_blank" rel="noopener">▶ الملخص</a>'
         : "") +
     "</div></article>";
 }
@@ -438,11 +446,32 @@ $("#matches").addEventListener("click", e => {
     render();
   }
   if (remindBtn){
+    const m = all.find(x => x.id === remindBtn.dataset.remind); if (!m) return;
     const reminders = store.get("mlt_reminders");
-    if (reminders[remindBtn.dataset.remind]) { delete reminders[remindBtn.dataset.remind]; toast("تنحى التذكير"); }
-    else { reminders[remindBtn.dataset.remind] = true; toast("تسجل التذكير في هذا الجهاز"); }
-    store.set("mlt_reminders", reminders);
-    render();
+    const turningOn = !reminders[m.id];
+    const initData = (window.Telegram && Telegram.WebApp && Telegram.WebApp.initData) || "";
+    if (!initData){
+      // برا تيليغرام ما نقدروش نبعثو تنبيه: نحفظو محلياً ونقولوها بصراحة
+      if (turningOn) { reminders[m.id] = true; toast("افتح الصفحة من البوت باه يوصلك التنبيه"); }
+      else { delete reminders[m.id]; toast("تنحى التذكير"); }
+      store.set("mlt_reminders", reminders);
+      render();
+      return;
+    }
+    remindBtn.disabled = true;
+    fetch(WORKER_URL + "/remind", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ initData, action: turningOn ? "set" : "cancel",
+        matchId: m.id, home: m.home.name, away: m.away.name,
+        leagueName: m.leagueName, channel: m.channel, kickoff: m.date }),
+      signal: AbortSignal.timeout(8000)
+    }).then(r => r.json()).then(d => {
+      if (!d.ok) throw new Error(d.error || "fail");
+      if (turningOn) { reminders[m.id] = true; toast("✓ يوصلك تنبيه قبل الماتش بـ15 دقيقة"); }
+      else { delete reminders[m.id]; toast("تنحى التذكير"); }
+      store.set("mlt_reminders", reminders);
+      render();
+    }).catch(() => { toast("ما تسجلش التذكير، عاود جرّب"); render(); });
   }
 });
 
