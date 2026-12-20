@@ -202,6 +202,7 @@ const ICONS = {
   sources: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="24"/><path d="M32 29v16"/><circle cx="32" cy="20" r="1.8" fill="currentColor"/></svg>',
 };
 function viewHome() {
+  document.body.classList.remove("reader");
   setTab("home");
   const cards = [
     ["mushaf", "القرآن الكريم", "المصحف صفحة صفحة برواية ورش"],
@@ -250,6 +251,7 @@ async function loadMeta() {
   bismillah = m?.bismillah || "";
 }
 async function viewSurahList() {
+  document.body.classList.remove("reader");
   app.innerHTML = `<div class="loading">جارٍ جلب فهرس السور…</div>`;
   try {
     await loadMeta();
