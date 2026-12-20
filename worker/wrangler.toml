@@ -7,6 +7,19 @@ workers_dev = true
 APP_URL = "https://musta9201.github.io/match-live-today/"
 STORE_URL = "https://musta9201.github.io/atheer-store/"
 
+# التذكيرات: cron كل 5 دقائق يبعث تنبيه قبل الماتش بـ~15 دقيقة
+[triggers]
+crons = ["*/5 * * * *"]
+
+# قاعدة D1 للتذكيرات (binding اسمو DB).
+# قبل النشر: اخلق قاعدة D1 اسمها match-live-today في Cloudflare
+# (Workers & Pages ← D1 ← Create) وحط الـdatabase_id تاعها هنا في بلاصة
+# REPLACE_WITH_D1_ID، وإلا النشر يفشل. الجدول يتنشأ وحدو في الكود.
+[[d1_databases]]
+binding = "DB"
+database_name = "match-live-today"
+database_id = "REPLACE_WITH_D1_ID"
+
 # الأسرار تتحط في Cloudflare برك، ماشي هنا وماشي في الشات:
 #   wrangler secret put BOT_TOKEN
 #   wrangler secret put WEBHOOK_SECRET
