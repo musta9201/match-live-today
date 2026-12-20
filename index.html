@@ -58,6 +58,21 @@ a{color:var(--emerald2)}
 .cat-btn{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:70px;text-align:right;background:#fffdf8;border:1.5px solid #e7ddc8;border-radius:16px;padding:16px 18px;margin:0 0 12px;font:inherit;cursor:pointer;color:var(--ink)}
 .cat-btn b{font-size:calc(22px*var(--fs));color:var(--emerald2)}
 .cat-btn span{color:var(--muted);font-size:calc(16px*var(--fs))}
+
+@font-face{font-family:'UthmanicWarsh';src:url('https://quranpedia.net/assets/fonts/arabic/UthmanicWarsh-v-3.0.woff2') format('woff2');font-display:swap}
+.mushaf-page{background:#f8f2e4;border:1.5px solid #d9c69a;border-radius:18px;padding:18px 16px 14px;box-shadow:inset 0 0 0 4px #f8f2e4,inset 0 0 0 5.5px #e3d3ac,0 2px 8px rgba(60,50,20,.08);touch-action:pan-y}
+.mushaf-head{display:flex;justify-content:space-between;align-items:center;color:#8a6420;font-size:calc(17px*var(--fs));border-bottom:1px solid #e3d3ac;padding-bottom:8px;margin-bottom:12px}
+.surah-banner{border:2px solid #b98a2f;border-radius:10px;background:linear-gradient(90deg,#e9dcc0,#f8f2e4 18%,#f8f2e4 82%,#e9dcc0);text-align:center;padding:8px 10px;margin:14px 0 10px;font-family:'UthmanicWarsh','Noto Naskh Arabic',serif;font-size:calc(27px*var(--fs));color:#3d2c10}
+.mushaf-text{font-family:'UthmanicWarsh','Noto Naskh Arabic',serif;font-size:calc(30px*var(--fs));line-height:2.25;text-align:justify;color:#1c1a15}
+.mushaf-text .ayah{font-family:inherit;font-size:inherit;line-height:inherit;padding:0 2px}
+.ayah-mark{display:inline-flex;align-items:center;justify-content:center;min-width:1.55em;height:1.55em;padding:0 .18em;margin:0 .12em;border:1.6px solid #b98a2f;outline:1px solid #e3d3ac;outline-offset:2px;border-radius:50%;color:#8a6420;font-family:'Noto Naskh Arabic',serif;font-size:.52em;font-weight:700;vertical-align:middle;background:#fdfaf2}
+.mushaf-foot{text-align:center;margin-top:14px}
+.page-num{display:inline-block;border:1.6px solid #b98a2f;outline:1px solid #e3d3ac;outline-offset:2px;border-radius:12px;padding:2px 20px;color:#8a6420;font-size:calc(18px*var(--fs));background:#fdfaf2}
+.page-nav{display:flex;gap:10px;margin:14px 0}
+.page-nav button{flex:1;min-height:64px;font-size:calc(21px*var(--fs))}
+.audio-row{display:flex;align-items:center;gap:10px}
+.audio-row .grow{flex:1}
+.dl{display:inline-block;min-height:54px;line-height:54px;background:#fffdf8;color:var(--emerald2);border:1.5px solid var(--emerald2);border-radius:12px;padding:0 18px;font-size:calc(18px*var(--fs));text-decoration:none}
 @media (max-width:380px){.home-grid{grid-template-columns:1fr 1fr;gap:10px}.home-card{min-height:164px;padding:18px 8px 14px}}
 </style>
 </head>
@@ -89,6 +104,17 @@ const HADITH = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ar
 const ADHKAR = "https://cdn.jsdelivr.net/gh/Seen-Arabic/Morning-And-Evening-Adhkar-DB@39d422fb3e3a6608b47a8f4e1040543220bfd215/ar.json";
 const DUA_DHIKR = "https://cdn.jsdelivr.net/gh/fitrahive/dua-dhikr@main/data/dua-dhikr"; // رخصة MIT، النص العربي والتخريج كما هما عند المصدر
 const WARSH_MUSHAF_ID = 4;
+
+/* خريطة صفحات المصحف المطبوع (٦٠٤ صفحة): أرقام الصفحات والجزء وربع الحزب
+   مأخوذة من بيانات مصحف ورش عند الموسوعة القرآنية (حقل page_number وjuz وhizb
+   لكل آية في ملفهم المنشور)، تحققنا منها في 2026-12-20: الفاتحة صفحة ١،
+   البقرة تبدأ صفحة ٢، وآخر صفحة ٦٠٤. نص الآيات نفسه يُجلب حياً من المصدر. */
+const TOTAL_PAGES = 604;
+const PAGE_SURAHS = "1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4-5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10,10,10,10,10-11,11,11,11,11,11,11,11,11,11,11,11,11,11,11-12,12,12,12,12,12,12,12,12,12,12,12,12,12,13,13,13,13,13,13,13-14,14,14,14,14,14,14,15,15,15,15,15,15-16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,17,17,17,17,17,17,17,17,17,17,17,17-18,18,18,18,18,18,18,18,18,18,18,18,19,19,19,19,19,19,19,19-20,20,20,20,20,20,20,20,20,20,21,21,21,21,21,21,21,21,21,21,22,22,22,22,22,22,22,22,22,22,23,23,23,23,23,23,23,23,24,24,24,24,24,24,24,24,24,24-25,25,25,25,25,25,25,25,26,26,26,26,26,26,26,26,26,26,27,27,27,27,27,27,27,27,27-28,28,28,28,28,28,28,28,28,28,28,28-29,29,29,29,29,29,29,29,29-30,30,30,30,30,30,30,31,31,31,31,32,32,32,33,33,33,33,33,33,33,33,33,33,34,34,34,34,34,34,34-35,35,35,35,35,35,35-36,36,36,36,36,36,37,37,37,37,37,37,37,38,38,38,38,38,38-39,39,39,39,39,39,39,39,39,39-40,40,40,40,40,40,40,40,40,40,41,41,41,41,41,41,42,42,42,42,42,42,42-43,43,43,43,43,43,43,44,44,44,45,45,45,45-46,46,46,46,46,47,47,47,47,48,48,48,48,48-49,49,49,50,50,50-51,51,51,51-52,52,52,53,53,53-54,54,54,54-55,55,55,55-56,56,56,56-57,57,57,57,57,58,58,58,58-59,59,59,59,60,60,60-61,61,62,62-63,63,64,64,65,65,66,66,67,67,67-68,68,68-69,69,69-70,70,70-71,71,72,72,73,73-74,74,74-75,75-76,76,76-77,77,78,78-79,79,80,80-81,82-83,83,83-84,84-85,86-87,87-88,88-89,89-90,90-91-92,92-93-94,94-95-96,96-97-98,98-99-100,100-101-102,103-104-105,106-107-108,109-110-111,112-113-114".split(",").map((x) => x.split("-").map(Number));
+const PAGE_JUZ = "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,13,13,13,13,13,13,13,13,13,13,13,13,13,0,13,13,13,13,13,13,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,0,22,22,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,26,26,26,26,26,26,26,26,26,26,26,26,26,26,26,26,26,26,26,27,27,27,27,27,27,27,27,27,27,27,27,27,27,27,27,27,27,27,27,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30".split(",").map(Number);
+const PAGE_RUB = "1,1,1,1,1,2,2,3,3,4,4,5,5,5,6,6,6,7,7,8,8,8,9,9,10,10,10,11,11,12,12,12,13,13,13,14,14,14,15,16,16,16,17,17,18,18,19,19,19,20,20,21,21,21,22,22,23,23,23,24,24,24,25,25,26,26,27,27,27,28,28,28,29,29,30,30,31,31,32,32,32,33,33,33,34,34,34,35,35,36,36,36,37,37,38,38,38,39,39,39,40,40,41,41,42,42,43,43,43,44,44,44,45,45,46,46,47,47,48,48,48,49,49,50,50,51,51,51,51,52,52,53,53,53,54,54,55,55,55,56,56,57,57,57,58,58,59,59,60,60,61,61,61,61,62,62,63,63,64,64,64,64,65,65,66,66,66,67,67,68,68,68,69,69,69,70,71,71,71,72,72,73,73,73,74,74,75,75,75,76,76,76,77,77,78,78,79,79,79,80,80,81,81,81,82,82,83,83,83,84,84,85,85,85,86,86,87,87,87,88,88,89,89,89,90,90,91,91,92,92,92,93,93,94,94,94,95,95,96,96,96,97,97,97,98,98,98,99,99,100,100,101,101,102,0,102,103,103,103,104,104,105,105,105,106,106,106,107,107,107,108,108,109,109,109,110,110,111,111,112,112,113,113,113,114,114,115,115,115,116,116,116,117,117,117,118,118,119,119,120,120,120,121,121,122,122,123,123,123,124,124,124,125,125,125,126,126,127,127,128,128,129,129,129,130,130,131,131,131,132,132,133,133,133,134,134,134,135,135,136,136,137,137,137,138,138,139,139,139,140,140,141,141,141,142,142,142,143,143,144,144,145,145,145,146,146,147,147,147,148,148,149,149,149,150,150,151,151,151,152,152,153,153,153,154,154,155,155,156,156,156,157,157,157,158,158,159,159,159,160,160,161,161,161,162,162,162,163,163,163,164,164,164,165,165,166,166,167,167,167,168,169,169,169,170,170,171,171,171,172,172,173,173,174,174,174,175,175,175,0,176,176,177,177,178,178,179,179,179,180,180,181,181,181,182,182,183,183,183,184,184,184,185,185,186,186,186,187,187,188,188,189,189,189,190,190,190,191,191,192,192,192,193,193,194,194,195,195,195,196,196,197,197,198,198,198,199,199,199,200,200,200,201,201,201,202,202,203,203,203,204,204,204,205,205,206,206,207,207,208,208,209,209,209,210,210,211,211,211,212,212,213,213,213,214,214,215,215,215,216,216,217,217,217,218,218,218,219,219,219,220,220,221,221,222,222,222,223,223,224,224,225,225,225,226,226,227,227,227,228,228,229,229,229,229,230,230,231,231,232,232,233,233,233,234,234,235,235,235,236,236,237,237,237,238,238,239,239,239,239,240,240,240,240".split(",").map(Number);
+const SURAH_FIRST_PAGE = [1, 2, 50, 77, 106, 128, 151, 177, 187, 208, 221, 235, 249, 255, 262, 267, 282, 293, 305, 312, 322, 332, 342, 350, 359, 367, 377, 385, 396, 404, 411, 415, 418, 428, 434, 440, 446, 453, 458, 467, 477, 483, 489, 496, 499, 502, 507, 511, 515, 518, 520, 523, 526, 528, 531, 534, 537, 542, 545, 549, 551, 553, 554, 556, 558, 560, 562, 564, 566, 568, 570, 572, 574, 575, 577, 578, 580, 582, 583, 585, 586, 587, 587, 589, 590, 591, 591, 592, 593, 594, 595, 595, 596, 596, 597, 597, 598, 598, 599, 599, 600, 600, 601, 601, 601, 602, 602, 602, 603, 603, 603, 604, 604, 604];
+const arNum = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
 /* التفسير المعتمد: الثعالبي الجزائري «الجواهر الحسان» هو التفسير الأساسي
    لكل آية، والقرطبي طبقة ثانية للأحكام والفقه بزر «أحكام القرطبي». */
 const TAFSIR_SOURCES = [
@@ -126,7 +152,7 @@ document.getElementById("nav").addEventListener("click", (e) => {
   const tab = e.target.dataset?.tab;
   if (!tab) return;
   setTab(tab);
-  ({ home: viewHome, mushaf: viewSurahList, tafsir: viewTafsirPicker, muwatta: viewMuwatta, duas: viewDuas, adhkar: () => viewAdhkar("morning"), sources: viewSources })[tab]();
+  ({ home: viewHome, mushaf: viewSurahList, audio: viewAudio, tafsir: viewTafsirPicker, muwatta: viewMuwatta, duas: viewDuas, adhkar: () => viewAdhkar("morning"), sources: viewSources })[tab]();
 });
 
 
@@ -144,6 +170,7 @@ applyFont();
 /* ---------- الصفحة الرئيسية: أيقونات عربية كبيرة على زخرفة إسلامية ---------- */
 const ICONS = {
   mushaf: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 14c-5-4-12-6-20-6v40c8 0 15 2 20 6 5-4 12-6 20-6V8c-8 0-15 2-20 6Z"/><path d="M32 14v40"/><path d="M18 20c3 0 6 .7 8 2M18 28c3 0 6 .7 8 2M38 22c2-1.3 5-2 8-2M38 30c2-1.3 5-2 8-2"/></svg>',
+  audio: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 26v12h8l14 12V14L22 26Z"/><path d="M44 24c3 4 3 12 0 16M50 19c5 7 5 19 0 26"/></svg>',
   tafsir: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 10h30a6 6 0 0 1 6 6v38H20a6 6 0 0 1-6-6Z"/><path d="M14 48a6 6 0 0 1 6-6h30"/><path d="M24 22h16M24 31h12"/></svg>',
   duas: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 54V34c0-3 4-4 6-2l4 5V18c0-4 6-4 6 0v14l4-5c2-2 6-1 6 2v12c0 8-6 13-13 13S20 49 20 42Z"/><path d="M14 18c3-5 8-8 18-8s15 3 18 8"/></svg>',
   muwatta: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 56V30M52 56V30M8 56h48"/><path d="M12 30c0-10 9-12 20-20 11 8 20 10 20 20"/><path d="M32 10V5M27 32v14a5 5 0 0 0 10 0V32"/></svg>',
@@ -153,7 +180,8 @@ const ICONS = {
 function viewHome() {
   setTab("home");
   const cards = [
-    ["mushaf", "القرآن الكريم", "المصحف برواية ورش عن نافع"],
+    ["mushaf", "القرآن الكريم", "المصحف صفحة صفحة برواية ورش"],
+    ["audio", "القرآن بالصوت", "استمع وحمّل التلاوة برواية ورش"],
     ["tafsir", "التفسير", "الثعالبي أساساً، والقرطبي للأحكام"],
     ["duas", "الأدعية", "أدعية قرآنية ويومية ومختارة"],
     ["muwatta", "الموطأ والحديث", "موطأ الإمام مالك"],
@@ -176,7 +204,7 @@ function viewHome() {
     if (tab === "adhkar") return viewDuas("adhkar");
     if (tab === "sources") return viewSources();
     setTab(tab);
-    ({ mushaf: viewSurahList, tafsir: viewTafsirPicker, muwatta: viewMuwatta, duas: () => viewDuas() })[tab]();
+    ({ mushaf: viewSurahList, audio: viewAudio, tafsir: viewTafsirPicker, muwatta: viewMuwatta, duas: () => viewDuas() })[tab]();
   });
   window.scrollTo(0, 0);
 }
@@ -199,64 +227,147 @@ async function viewSurahList() {
   app.innerHTML = `<div class="loading">جارٍ جلب فهرس السور…</div>`;
   try {
     await loadMeta();
+    const last = Number(localStorage.getItem("quran-last-page") || 0);
+    const mark = Number(localStorage.getItem("quran-bookmark-page") || 0);
     app.innerHTML = `
       <div class="card"><h2>المصحف برواية ورش عن نافع</h2>
-      <p class="meta">النص من الموسوعة القرآنية — مصحف ورش. اضغط أي آية لعرض تفسيرها المالكي.</p></div>
+      <p class="meta">المصحف صفحة صفحة كما هو مطبوع (٦٠٤ صفحة). اسحب بإصبعك من اليسار إلى اليمين للصفحة التالية، واضغط أي آية لعرض تفسيرها المالكي.</p>
+      ${last ? `<button class="btn" id="resume">أكمل من حيث توقفت — صفحة ${arNum(last)}</button>` : ""}
+      ${mark && mark !== last ? `<button class="btn alt" id="goMark">علامتي — صفحة ${arNum(mark)}</button>` : ""}
+      </div>
       <input type="search" id="q" placeholder="ابحث عن سورة بالاسم أو الرقم…">
       <div id="list"></div>`;
+    if (last) document.getElementById("resume").onclick = () => viewPage(last);
+    const gm = document.getElementById("goMark");
+    if (gm) gm.onclick = () => viewPage(mark);
     const list = document.getElementById("list");
     const render = (q) => {
-      const rows = surahsMeta.filter((s) => !q || s.name.includes(q) || String(s.number) === q);
-      list.innerHTML = rows.map((s) => `
-        <button class="surah" data-surah="${s.number}">
-          <span><span class="num">${s.number}</span><b>سورة ${esc(s.name)}</b></span>
-          <span>${warshCounts ? warshCounts[s.number - 1] + " آية عند ورش" : ""}</span>
+      const rows = surahsMeta.filter((x) => !q || x.name.includes(q) || String(x.number) === q);
+      list.innerHTML = rows.map((x) => `
+        <button class="surah" data-surah="${x.number}">
+          <span><span class="num">${arNum(x.number)}</span><b>سورة ${esc(x.name)}</b></span>
+          <span>صفحة ${arNum(SURAH_FIRST_PAGE[x.number - 1])}${warshCounts ? " · " + arNum(warshCounts[x.number - 1]) + " آية عند ورش" : ""}</span>
         </button>`).join("") || `<div class="card">لا توجد سورة بهذا الاسم.</div>`;
-      list.querySelectorAll("[data-surah]").forEach((b) => b.onclick = () => viewSurah(Number(b.dataset.surah)));
+      list.querySelectorAll("[data-surah]").forEach((b) => b.onclick = () => viewPage(SURAH_FIRST_PAGE[Number(b.dataset.surah) - 1]));
     };
     render("");
     document.getElementById("q").oninput = (e) => render(e.target.value.trim());
   } catch (e) { showError("تعذّر الاتصال بالمصدر"); }
 }
-async function viewSurah(n) {
+/* صفحة مصحف واحدة كما في المطبوع: إطار السورة، علامات الآيات المزخرفة،
+   الجزء والحزب ورقم الصفحة. الآيات تُجلب حياً وتُجمّع برقم صفحتها عند المصدر. */
+let currentPage = 1;
+async function viewPage(page) {
   setTab("mushaf");
-  app.innerHTML = `<div class="loading">جارٍ جلب السورة برواية ورش…</div>`;
+  page = Math.min(TOTAL_PAGES, Math.max(1, page));
+  currentPage = page;
+  app.innerHTML = `<div class="loading">جارٍ جلب صفحة ${arNum(page)} من المصحف…</div>`;
   try {
     await loadMeta();
-    const [ayahs, audio] = await Promise.all([
-      getJSON(`${QP}/mushafs/${WARSH_MUSHAF_ID}/${n}`),
-      warshAudio(n).catch(() => null),
-    ]);
-    currentSurah = n; currentAyahs = ayahs;
-    const meta = surahsMeta.find((s) => s.number === n);
+    const surahNums = PAGE_SURAHS[page - 1];
+    const perSurah = await Promise.all(surahNums.map(async (n) => ({
+      n, ayahs: (await getJSON(`${QP}/mushafs/${WARSH_MUSHAF_ID}/${n}`)).filter((a) => Number(a.page_number) === page),
+    })));
+    localStorage.setItem("quran-last-page", String(page));
+    const mark = Number(localStorage.getItem("quran-bookmark-page") || 0);
+    const juz = PAGE_JUZ[page - 1];
+    const hizb = Math.ceil(PAGE_RUB[page - 1] / 4);
+    const names = surahNums.map((n) => surahsMeta.find((x) => x.number === n)?.name || n);
+    const body = perSurah.map(({ n, ayahs }) => {
+      const starts = ayahs.length && Number(ayahs[0].number) === 1;
+      const name = surahsMeta.find((x) => x.number === n)?.name || n;
+      return `${starts ? `<div class="surah-banner">سورة ${esc(name)}</div>
+        ${n !== 9 && bismillah ? `<div class="bismillah">${esc(bismillah)}</div>` : ""}` : ""}
+        <div class="mushaf-text">${ayahs.map((a) =>
+          `<span class="ayah" data-surah="${n}" data-ayah="${a.number}" title="اضغط للتفسير">${esc(a.text)}<span class="ayah-mark">${arNum(a.number)}</span></span>`).join(" ")}</div>`;
+    }).join("");
     app.innerHTML = `
       <button class="btn alt" id="back">→ فهرس السور</button>
-      <div class="card">
-        <h2 style="text-align:center">سورة ${esc(meta?.name || n)}</h2>
-        <p class="meta" style="text-align:center">رواية ورش عن نافع · ${ayahs.length} آية في هذا المصحف</p>
-        ${audio ? `<audio controls preload="none" src="${esc(audio.url)}"></audio>
-        <p class="meta">التلاوة${audio.reciter ? ": " + esc(audio.reciter) : " من مصدر التلاوات الصوتية"} — ورش عن نافع من طريق الأزرق، للسورة كاملة.</p>`
-        : `<p class="meta">الصوت غير متاح لهذه السورة الآن من مصدره.</p>`}
-        ${n !== 9 && bismillah ? `<div class="bismillah">${esc(bismillah)}</div>` : ""}
-        <div>${ayahs.map((a) => `<span class="ayah" data-ayah="${a.number}" title="اضغط للتفسير">${esc(a.text)} <span class="mark">﴿${a.number}﴾</span></span>`).join(" ")}</div>
-        <p class="meta">المصدر: الموسوعة القرآنية — مصحف ورش. اضغط أي آية لعرض التفسير.</p>
-      </div>`;
+      <button class="btn ${mark === page ? "on" : "alt"}" id="bookmark">${mark === page ? "علامتك في هذه الصفحة" : "ضع علامة هنا"}</button>
+      <div class="mushaf-page" id="pageBox">
+        <div class="mushaf-head"><span>الجزء ${arNum(juz)}</span><span>${names.map(esc).join(" · ")}</span><span>الحزب ${arNum(hizb)}</span></div>
+        ${body}
+        <div class="mushaf-foot"><span class="page-num">${arNum(page)}</span></div>
+      </div>
+      <div class="page-nav">
+        <button class="btn alt" id="prevPage" ${page <= 1 ? "disabled" : ""}>السابق</button>
+        <button class="btn" id="nextPage" ${page >= TOTAL_PAGES ? "disabled" : ""}>التالي</button>
+      </div>
+      <p class="meta">صفحة ${arNum(page)} من ${arNum(TOTAL_PAGES)} · اسحب من اليسار إلى اليمين للصفحة التالية · اضغط أي آية للتفسير · النص من الموسوعة القرآنية — مصحف ورش.</p>`;
     document.getElementById("back").onclick = viewSurahList;
-    app.querySelectorAll(".ayah").forEach((el) => el.onclick = () => viewTafsir(n, Number(el.dataset.ayah)));
+    document.getElementById("bookmark").onclick = () => {
+      localStorage.setItem("quran-bookmark-page", String(page));
+      viewPage(page);
+    };
+    document.getElementById("prevPage").onclick = () => viewPage(page - 1);
+    document.getElementById("nextPage").onclick = () => viewPage(page + 1);
+    app.querySelectorAll(".ayah").forEach((el) => el.onclick = () =>
+      viewTafsir(Number(el.dataset.surah), Number(el.dataset.ayah), page));
+    /* السحب بالإصبع: من اليسار إلى اليمين = الصفحة التالية كما في المصحف،
+       والعكس للسابق. لا نمنع التمرير العمودي. */
+    const box = document.getElementById("pageBox");
+    let touchX = null, touchY = null;
+    box.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }, { passive: true });
+    box.addEventListener("touchend", (e) => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      const dy = e.changedTouches[0].clientY - touchY;
+      touchX = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        if (dx > 0 && page < TOTAL_PAGES) viewPage(page + 1);
+        else if (dx < 0 && page > 1) viewPage(page - 1);
+      }
+    }, { passive: true });
     window.scrollTo(0, 0);
   } catch (e) { showError("تعذّر الاتصال بالمصدر"); }
 }
-/* الصوت: نختار فقط تلاوة مصرّحاً بأنها ورش من طريق الأزرق وكاملة،
-   ونبثّ من رابط المصدر نفسه مع نسبة القارئ. */
-async function warshAudio(surah) {
+/* الصوت في أيقونته وحدها: تلاوة مصرّح بأنها ورش من طريق الأزرق وكاملة،
+   تُبث من خوادم المصدر مع نسبة القارئ، وزر «تحميل» يفتح ملف السورة نفسه
+   عند المصدر ليحفظه من يشاء. لا نستضيف الصوت عندنا. */
+let audioRecitation = null;
+async function loadAudioRecitation() {
+  if (audioRecitation) return audioRecitation;
   const cat = await getJSON(MP3 + "/recitations?riwayah=warsh_an_nafi&tariq=azraq&limit=50");
-  const rec = (cat.data || []).find((r) => r.coverage?.complete && r.coverage.surahs.includes(surah))
-           || (cat.data || []).find((r) => r.coverage?.surahs?.includes(surah));
-  if (!rec) return null;
-  const file = await getJSON(`${MP3}/recitations/${rec.code}/surahs/${surah}`);
-  const url = file?.data?.files?.original?.url;
+  const rec = (cat.data || []).find((r) => r.coverage?.complete)
+           || (cat.data || []).find((r) => r.coverage?.surahs?.length);
+  if (!rec) throw new Error("لا توجد تلاوة ورش بالأزرق عند المصدر");
+  const sample = await getJSON(`${MP3}/recitations/${rec.code}/surahs/1`);
+  const url = sample?.data?.files?.original?.url || "";
+  const base = url.replace(/001\.mp3$/, "");
+  if (!base || base === url) throw new Error("رابط الصوت غير متوقع عند المصدر");
   const reciterName = rec.reciter?.name || "";
-  return url ? { url, reciter: /[\u0600-\u06FF]/.test(reciterName) ? reciterName : "" } : null;
+  audioRecitation = { base, reciter: /[؀-ۿ]/.test(reciterName) ? reciterName : "" };
+  return audioRecitation;
+}
+async function viewAudio() {
+  setTab("mushaf");
+  app.innerHTML = `<div class="loading">جارٍ جلب التلاوة برواية ورش…</div>`;
+  try {
+    await loadMeta();
+    const { base, reciter } = await loadAudioRecitation();
+    app.innerHTML = `
+      <div class="card"><h2>القرآن بالصوت</h2>
+      <p class="meta">التلاوة${reciter ? ": " + esc(reciter) : " من مصدر التلاوات الصوتية"} — ورش عن نافع من طريق الأزرق، سورة سورة. اضغط «استمع» للتشغيل، و«تحميل» لحفظ ملف السورة عندك (ملفات السور الطويلة كبيرة الحجم).</p>
+      <input type="search" id="q" placeholder="ابحث عن سورة بالاسم أو الرقم…"></div>
+      <div id="list"></div>`;
+    const list = document.getElementById("list");
+    const render = (q) => {
+      const rows = surahsMeta.filter((x) => !q || x.name.includes(q) || String(x.number) === q);
+      list.innerHTML = rows.map((x) => {
+        const file = base + String(x.number).padStart(3, "0") + ".mp3";
+        return `<div class="card">
+          <div class="audio-row">
+            <span class="grow"><span class="num">${arNum(x.number)}</span><b>سورة ${esc(x.name)}</b></span>
+            <a class="dl" href="${esc(file)}" download>تحميل</a>
+          </div>
+          <audio controls preload="none" src="${esc(file)}"></audio>
+        </div>`;
+      }).join("") || `<div class="card">لا توجد سورة بهذا الاسم.</div>`;
+    };
+    render("");
+    document.getElementById("q").oninput = (e) => render(e.target.value.trim());
+    window.scrollTo(0, 0);
+  } catch (e) { showError("تعذّر الاتصال بالمصدر"); }
 }
 
 /* ---------- التفسير المالكي (المصدر قابل للتبديل) ---------- */
@@ -287,7 +398,7 @@ async function viewTafsirPicker() {
     document.getElementById("go").onclick = () => viewTafsir(Number(surahSel.value), Number(ayahSel.value));
   } catch (e) { showError("تعذّر الاتصال بالمصدر"); }
 }
-async function viewTafsir(surah, warshAyah) {
+async function viewTafsir(surah, warshAyah, backPage) {
   setTab("tafsir");
   app.innerHTML = `<div class="loading">جارٍ جلب التفسير من مصدره…</div>`;
   try {
@@ -307,7 +418,7 @@ async function viewTafsir(surah, warshAyah) {
     const meta = surahsMeta.find((s) => s.number === surah);
     const src = TAFSIR_SOURCES.find((s) => s.id === tafsirBookId);
     app.innerHTML = `
-      <button class="btn alt" id="back">→ رجوع للسورة</button>
+      <button class="btn alt" id="back">→ رجوع للمصحف</button>
       <div class="card">
         <h2>تفسير سورة ${esc(meta?.name || surah)} — الآية ${warshAyah} عند ورش</h2>
         <div class="bismillah" style="font-size:24px">${esc(ayah.text)}</div>
@@ -324,9 +435,9 @@ async function viewTafsir(surah, warshAyah) {
           : `<p>لا يوجد نص تفسير لهذه الآية في هذا الكتاب عند المصدر.</p>`}
         </div>`).join("")}
       <p class="meta">المصدر: الموسوعة القرآنية، والنص كما هو عندهم.</p>`;
-    document.getElementById("back").onclick = () => viewSurah(surah);
+    document.getElementById("back").onclick = () => viewPage(backPage || SURAH_FIRST_PAGE[surah - 1]);
     document.getElementById("books").onclick = (e) => {
-      if (e.target.dataset.book) { tafsirBookId = Number(e.target.dataset.book); viewTafsir(surah, warshAyah); }
+      if (e.target.dataset.book) { tafsirBookId = Number(e.target.dataset.book); viewTafsir(surah, warshAyah, backPage); }
     };
     window.scrollTo(0, 0);
   } catch (e) { showError("تعذّر الاتصال بالمصدر"); }
@@ -605,7 +716,8 @@ function viewSources() {
   <ul>
     <li><b>نص المصحف ورش والتفسير:</b> <a href="https://quranpedia.net">الموسوعة القرآنية</a> عبر واجهتها الحية. الاستعمال داخل التطبيقات والبوتات مجاني عندهم، والنص يُصحَّح عندهم باستمرار فلا نجمّد نسخة منه.</li>
     <li><b>التفسير:</b> الأساسي الثعالبي الجزائري «الجواهر الحسان» (339) لكل آية، و«أحكام القرطبي» (366) طبقة ثانية للأحكام والفقه. لم يُدرج تفسير ابن عاشور لأن حقوق طبعته غير واضحة.</li>
-    <li><b>الصوت وأسماء السور:</b> موقع المصحف الصوتي — تلاوة مصرّح بأنها ورش عن نافع من طريق الأزرق، تُبث من خوادمهم مع نسبة القارئ.</li>
+    <li><b>صفحات المصحف:</b> أرقام الصفحات (٦٠٤) والجزء والحزب من بيانات مصحف ورش عند الموسوعة القرآنية، والنص يُجلب حياً آية آية.</li>
+    <li><b>الصوت وأسماء السور:</b> موقع المصحف الصوتي — تلاوة مصرّح بأنها ورش عن نافع من طريق الأزرق، تُبث وتُحمَّل من خوادمهم مع نسبة القارئ، ولا نستضيفها عندنا.</li>
     <li><b>الموطأ:</b> قاعدة بيانات الحديث، طبعة الموطأ العربية، مع المرجع والدرجة كما هي عندهم.</li>
     <li><b>أذكار الصباح والمساء:</b> قاعدة بيانات أذكار الصباح والمساء مفتوحة الرخصة، بالنص والعدد والفضل والتخريج.</li>
     <li><b>أذكار بعد الصلاة والأدعية اليومية والمختارة:</b> مجموعة «الأدعية والأذكار» مفتوحة الرخصة، بالنص العربي والتخريج كما هما عندها، والعناوين العربية للتنظيم فقط. لم يُضمَّن كتاب «حصن المسلم» كاملاً لعدم وضوح ترخيص إعادة نشره.</li>
