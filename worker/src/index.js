@@ -7,12 +7,13 @@
 const QP = "https://api.quranpedia.net/v1"; // مصحف ورش id=4 + كتب التفسير
 const HADITH = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-malik";
 const ADHKAR = "https://cdn.jsdelivr.net/gh/Seen-Arabic/Morning-And-Evening-Adhkar-DB@39d422fb3e3a6608b47a8f4e1040543220bfd215/ar.json";
+const DUA_DHIKR = "https://cdn.jsdelivr.net/gh/fitrahive/dua-dhikr@main/data/dua-dhikr"; // رخصة MIT
 const WARSH_MUSHAF_ID = 4;
 /* التفسير المعتمد: الثعالبي الجزائري «الجواهر الحسان» أساسي لكل آية،
    والقرطبي طبقة ثانية للأحكام والفقه بزر «أحكام القرطبي». */
 const TAFSIR_SOURCES = [
-  { id: 339, label: "📚 تفسير الثعالبي" },
-  { id: 366, label: "⚖️ أحكام القرطبي" },
+  { id: 339, label: "تفسير الثعالبي" },
+  { id: 366, label: "أحكام القرطبي" },
 ];
 
 async function tg(env, method, payload) {
@@ -59,30 +60,32 @@ async function send(env, chatId, text, keyboard) {
 function mainKeyboard(env) {
   return {
     inline_keyboard: [
-      [{ text: "📱 افتح القرآن الكريم", web_app: { url: env.APP_URL } }],
+      [{ text: "افتح القرآن الكريم", web_app: { url: env.APP_URL } }],
       [
-        { text: "📖 المصحف ورش", callback_data: "quran" },
-        { text: "📚 التفسير المالكي", callback_data: "tafsir" },
+        { text: "القرآن الكريم", callback_data: "quran" },
+        { text: "التفسير", callback_data: "tafsir" },
       ],
       [
-        { text: "🕌 موطأ الإمام مالك", callback_data: "muwatta" },
-        { text: "🤲 أذكار الصباح والمساء", callback_data: "adhkar" },
+        { text: "الأدعية والأذكار", callback_data: "duas" },
+        { text: "الموطأ والحديث", callback_data: "muwatta" },
       ],
-      [{ text: "ℹ️ المصادر", callback_data: "sources" }],
+      [{ text: "المصادر", callback_data: "sources" }],
     ],
   };
 }
 const WELCOME =
   "القرآن الكريم\n" +
-  "رواية ورش عن نافع · تفسير على المذهب المالكي · موطأ الإمام مالك · أذكار الصباح والمساء\n\n" +
+  "رواية ورش عن نافع · تفسير على المذهب المالكي · موطأ الإمام مالك · الأدعية والأذكار\n\n" +
   "تطبيق مجاني بالكامل، بلا إعلانات. افتح التطبيق للقراءة والاستماع، أو اختر قسماً من هنا.";
 const SOURCES_TEXT =
   "المصادر:\n" +
-  "• نص مصحف ورش والتفسير: Quranpedia (quranpedia.net) — مصحف ورش id=4، يُجلب حياً من عندهم.\n" +
+  "• نص مصحف ورش والتفسير: الموسوعة القرآنية، يُجلب حياً من عندهم.\n" +
   "• التفسير الأساسي: الثعالبي الجزائري «الجواهر الحسان»، و«أحكام القرطبي» طبقة للأحكام والفقه.\n" +
-  "• الصوت في التطبيق: mp3quran.net — تلاوة ورش من طريق الأزرق مع نسبة القارئ.\n" +
-  "• الموطأ: hadith-api طبعة ara-malik، بالمرجع والدرجة كما هي عندهم.\n" +
-  "• الأذكار: Morning-And-Evening-Adhkar-DB برخصة MIT، بالنص والتخريج.\n\n" +
+  "• الصوت في التطبيق: موقع المصحف الصوتي — تلاوة ورش من طريق الأزرق مع نسبة القارئ.\n" +
+  "• الموطأ: قاعدة بيانات الحديث، طبعة الموطأ العربية، بالمرجع والدرجة كما هي عندهم.\n" +
+  "• أذكار الصباح والمساء: قاعدة بيانات أذكار الصباح والمساء مفتوحة الرخصة، بالنص والتخريج.\n" +
+  "• أذكار بعد الصلاة والأدعية اليومية والمختارة: مجموعة الأدعية والأذكار مفتوحة الرخصة، بالنص العربي والتخريج. لم يُضمَّن حصن المسلم كاملاً لعدم وضوح ترخيصه.\n" +
+  "• الأدعية القرآنية من مصحف ورش، وأدعية الموطأ من الموطأ نفسه.\n\n" +
   "لا فتاوى هنا، والنصوص تُعرض كما هي عند مصادرها.";
 
 async function sendFatiha(env, chatId) {
@@ -90,7 +93,7 @@ async function sendFatiha(env, chatId) {
   const text = ayahs.map((a) => `${a.text} ﴿${a.number}﴾`).join(" ");
   await send(env, chatId,
     `سورة الفاتحة — رواية ورش عن نافع\n\n${text}\n\n` +
-    "لقراءة باقي السور والاستماع افتح التطبيق من الزر أسفله.\nالمصدر: Quranpedia — مصحف ورش.",
+    "لقراءة باقي السور والاستماع افتح التطبيق من الزر أسفله.\nالمصدر: الموسوعة القرآنية — مصحف ورش.",
     mainKeyboard(env));
 }
 async function sendTafsir(env, chatId, bookId) {
@@ -101,7 +104,7 @@ async function sendTafsir(env, chatId, bookId) {
   const keyboard = {
     inline_keyboard: [
       ...TAFSIR_SOURCES.map((s) => [{ text: (s.id === src.id ? "✓ " : "") + s.label, callback_data: "tafsir:" + s.id }]),
-      [{ text: "📱 افتح التطبيق لاختيار أي آية", web_app: { url: env.APP_URL } }],
+      [{ text: "افتح التطبيق لاختيار أي آية", web_app: { url: env.APP_URL } }],
     ],
   };
   let out = `${src.id === 366 ? "أحكام القرطبي — الجامع لأحكام القرآن" : "تفسير الثعالبي الجزائري — الجواهر الحسان"}\nمثال: تفسير أول الفاتحة (الآية 1 عند ورش، رقمها عند حفص ${hafsNumbers.join("، ")}):\n`;
@@ -110,7 +113,7 @@ async function sendTafsir(env, chatId, bookId) {
     const body = (data.content || []).map((c) => plainText(c.text)).join("\n\n");
     out += `\n— عند الآية ${h} بعدّ حفص:\n${body || "لا يوجد نص عند المصدر لهذه الآية."}\n`;
   }
-  out += "\nالمصدر: Quranpedia. لاختيار سورة وآية أخرى افتح التطبيق.";
+  out += "\nالمصدر: الموسوعة القرآنية. لاختيار سورة وآية أخرى افتح التطبيق.";
   await send(env, chatId, out, keyboard);
 }
 async function sendMuwatta(env, chatId) {
@@ -120,32 +123,70 @@ async function sendMuwatta(env, chatId) {
   if (!hadiths.length) throw new Error("empty section");
   const day = Math.floor(Date.now() / 86400000);
   const h = hadiths[day % hadiths.length];
-  const grades = (h.grades || []).map((g) => `الدرجة عند ${g.name}: ${g.grade}`).join("\n");
+  const grades = (h.grades || []).map((g) => `الدرجة عند ${g.name === "Salim al-Hilali" ? "سليم الهلالي" : g.name}: ${{Sahih:"صحيح",Daif:"ضعيف",Hasan:"حسن"}[g.grade] || g.grade}`).join("\n");
   await send(env, chatId,
     `موطأ الإمام مالك — الكتاب ${h.reference?.book}، الحديث ${h.reference?.hadith}\n\n${h.text}\n\n${grades}\n` +
     "الموطأ فيه المرفوع والموقوف والمرسل والبلاغات، فلا يُقال إن كله صحيح.\n" +
-    "لتصفح الموطأ كاملاً والبحث فيه افتح التطبيق.\nالمصدر: hadith-api (ara-malik).",
+    "لتصفح الموطأ كاملاً والبحث فيه افتح التطبيق.\nالمصدر: قاعدة بيانات الحديث، طبعة الموطأ العربية.",
     mainKeyboard(env));
+}
+const DUA_CATEGORIES = [
+  { id: "quranic", label: "أدعية قرآنية" },
+  { id: "morning", label: "أذكار الصباح" },
+  { id: "evening", label: "أذكار المساء" },
+  { id: "after", label: "أذكار بعد الصلاة" },
+  { id: "daily", label: "أدعية يومية" },
+  { id: "selected", label: "أدعية مختارة" },
+  { id: "muwatta", label: "أدعية من الموطأ" },
+];
+function duasKeyboard(env) {
+  const rows = [];
+  for (let i = 0; i < DUA_CATEGORIES.length; i += 2) {
+    rows.push(DUA_CATEGORIES.slice(i, i + 2).map((c) => ({ text: c.label, callback_data: "dua:" + c.id })));
+  }
+  rows.push([{ text: "افتح التطبيق للأدعية كاملة مع العدّاد", web_app: { url: env.APP_URL } }]);
+  return { inline_keyboard: rows };
+}
+async function sendDuasMenu(env, chatId) {
+  await send(env, chatId,
+    "الأدعية والأذكار\nاختر الباب: أدعية قرآنية، أذكار الصباح والمساء، أذكار بعد الصلاة، أدعية يومية ومختارة، وأدعية من الموطأ.\nكل دعاء بنصه ومرجعه كما هو عند مصدره.",
+    duasKeyboard(env));
 }
 async function sendAdhkar(env, chatId, kind) {
   const all = await getJSON(ADHKAR);
   const rows = all.filter((d) => d.type === 0 || d.type === (kind === "morning" ? 1 : 2))
                   .sort((a, b) => a.order - b.order).slice(0, 5);
-  const keyboard = {
-    inline_keyboard: [
-      [
-        { text: "🌅 أذكار الصباح", callback_data: "adhkar:morning" },
-        { text: "🌙 أذكار المساء", callback_data: "adhkar:evening" },
-      ],
-      [{ text: "📱 افتح التطبيق للأذكار كاملة مع العدّاد", web_app: { url: env.APP_URL } }],
-    ],
-  };
   const body = rows.map((d) =>
     `${d.content}\n(${d.count_description || d.count})${d.source ? "\nالتخريج: " + d.source : ""}`).join("\n\n");
   await send(env, chatId,
     `أذكار ${kind === "morning" ? "الصباح" : "المساء"} — أول ${rows.length}:\n\n${body}\n\n` +
-    "الأذكار كاملة مع العدّاد في التطبيق.\nالمصدر: Morning-And-Evening-Adhkar-DB (MIT).",
-    keyboard);
+    "الأذكار كاملة مع العدّاد في التطبيق.\nالمصدر: قاعدة بيانات أذكار الصباح والمساء مفتوحة الرخصة.",
+    duasKeyboard(env));
+}
+async function sendDuaCategory(env, chatId, cat) {
+  if (cat === "morning" || cat === "evening") return sendAdhkar(env, chatId, cat);
+  if (cat === "quranic") {
+    const ayahs = await getJSON(`${QP}/mushafs/${WARSH_MUSHAF_ID}/2`);
+    const ayah = ayahs.find((a) => (a.number_in_hafs || []).includes(201));
+    return send(env, chatId,
+      `أدعية قرآنية — مثال من مصحف ورش\n\n${ayah.text}\n\nالمرجع: سورة البقرة، الآية ${ayah.number} عند ورش (رقمها عند حفص: 201).\nباقي الأدعية القرآنية في التطبيق.`,
+      duasKeyboard(env));
+  }
+  if (cat === "muwatta") {
+    const all = await getJSON(HADITH + ".json");
+    const rows = (all.hadiths || []).filter((h) => h.text.includes("اللهم") || h.text.includes("اللَّهُمَّ"));
+    const h = rows[Math.floor(Date.now() / 86400000) % rows.length];
+    return send(env, chatId,
+      `أدعية من الموطأ — الكتاب ${h.reference?.book}، الحديث ${h.reference?.hadith}\n\n${h.text}\n\nباقي أدعية الموطأ (${rows.length}) في التطبيق.`,
+      duasKeyboard(env));
+  }
+  const slug = { after: "dhikr-after-salah", daily: "daily-dua", selected: "selected-dua" }[cat];
+  const label = DUA_CATEGORIES.find((c) => c.id === cat)?.label || "الأدعية";
+  const rows = (await getJSON(`${DUA_DHIKR}/${slug}/en.json`)).slice(0, 5);
+  const body = rows.map((d) => `${d.arabic}${d.notes ? "\n(" + d.notes.replace(/Read\s*(\d+)x/i, "يُقرأ $1 مرات") + ")" : ""}${d.source ? "\nالمصدر: " + d.source.replace(/^HR\.\s*/i,"رواه ").replace(/al-Bukhari|Bukhari|al-Bukari/gi,"البخاري").replace(/Muslim/gi,"مسلم").replace(/at-Tirmidzi|at-Tirmidhi/gi,"الترمذي").replace(/Abu Dawud|Abu Daud/gi,"أبو داود").replace(/Ibn Majah/gi,"ابن ماجه").replace(/an-Nasa'i|an-Nasai/gi,"النسائي").replace(/Ahmad/gi,"أحمد").replace(/QS\. Al-Baqarah:/gi,"سورة البقرة، الآية").replace(/QS\. Ali Imran:/gi,"سورة آل عمران، الآية").replace(/No\./gi,"رقم").replace(/\band\b/gi,"و") : ""}`).join("\n\n");
+  await send(env, chatId,
+    `${label} — أول ${rows.length}:\n\n${body}\n\nالباقي كاملاً في التطبيق.\nالمصدر: مجموعة الأدعية والأذكار مفتوحة الرخصة.`,
+    duasKeyboard(env));
 }
 
 async function handleUpdate(env, update) {
@@ -161,7 +202,8 @@ async function handleUpdate(env, update) {
       if (data === "tafsir") return sendTafsir(env, chatId, TAFSIR_SOURCES[0].id);
       if (data.startsWith("tafsir:")) return sendTafsir(env, chatId, Number(data.slice(7)));
       if (data === "muwatta") return sendMuwatta(env, chatId);
-      if (data === "adhkar") return sendAdhkar(env, chatId, "morning");
+      if (data === "duas" || data === "adhkar") return sendDuasMenu(env, chatId);
+      if (data.startsWith("dua:")) return sendDuaCategory(env, chatId, data.slice(4));
       if (data.startsWith("adhkar:")) return sendAdhkar(env, chatId, data.slice(7));
       if (data === "sources") return send(env, chatId, SOURCES_TEXT, mainKeyboard(env));
       return send(env, chatId, WELCOME, mainKeyboard(env));
@@ -170,7 +212,7 @@ async function handleUpdate(env, update) {
     if (text.startsWith("/quran")) return sendFatiha(env, chatId);
     if (text.startsWith("/tafsir")) return sendTafsir(env, chatId, TAFSIR_SOURCES[0].id);
     if (text.startsWith("/muwatta")) return sendMuwatta(env, chatId);
-    if (text.startsWith("/adhkar")) return sendAdhkar(env, chatId, "morning");
+    if (text.startsWith("/duas") || text.startsWith("/adhkar")) return sendDuasMenu(env, chatId);
     if (text.startsWith("/sources")) return send(env, chatId, SOURCES_TEXT, mainKeyboard(env));
     return send(env, chatId, WELCOME, mainKeyboard(env));
   } catch (e) {
@@ -197,16 +239,17 @@ export default {
       const set = await tg(env, "setWebhook", { url: hook, allowed_updates: ["message", "callback_query"] });
       await tg(env, "setMyName", { name: "القرآن الكريم" });
       await tg(env, "setMyDescription", {
-        description: "القرآن الكريم برواية ورش عن نافع، تفسير على المذهب المالكي، موطأ الإمام مالك، وأذكار الصباح والمساء. مجاني بالكامل.",
+        description: "القرآن الكريم برواية ورش عن نافع، تفسير على المذهب المالكي، موطأ الإمام مالك، والأدعية والأذكار. مجاني بالكامل.",
       });
-      await tg(env, "setMyShortDescription", { short_description: "مصحف ورش · تفسير مالكي · الموطأ · الأذكار" });
+      await tg(env, "setMyShortDescription", { short_description: "مصحف ورش · تفسير مالكي · الموطأ · الأدعية والأذكار" });
       await tg(env, "setMyCommands", {
         commands: [
           { command: "start", description: "القائمة الرئيسية" },
           { command: "quran", description: "المصحف برواية ورش" },
           { command: "tafsir", description: "التفسير المالكي" },
           { command: "muwatta", description: "موطأ الإمام مالك" },
-          { command: "adhkar", description: "أذكار الصباح والمساء" },
+          { command: "duas", description: "الأدعية والأذكار" },
+          { command: "adhkar", description: "الأدعية والأذكار" },
           { command: "sources", description: "المصادر" },
         ],
       });
