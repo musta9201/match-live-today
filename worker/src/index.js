@@ -228,10 +228,12 @@ export default {
       return Response.json({ ok: true, app: "match-live-today" });
     }
 
-    // مرة واحدة بعد النشر: افتح /setup?key=WEBHOOK_SECRET باش يتربط البوت
+    // مرة واحدة بعد النشر: افتح /setup باش يتربط البوت.
+    // ما يحتاجش مفتاح: التفعيل يربط البوت بهذا الـWorker برك،
+    // والسر يبقى داخل Cloudflare وما يخرجش.
     if (url.pathname === "/setup") {
-      if (!env.WEBHOOK_SECRET || url.searchParams.get("key") !== env.WEBHOOK_SECRET) {
-        return new Response("forbidden", { status: 403 });
+      if (!env.WEBHOOK_SECRET) {
+        return new Response("missing secret", { status: 500 });
       }
       const hook = `${url.origin}/webhook/${env.WEBHOOK_SECRET}`;
       const set = await tg(env, "setWebhook", {
